@@ -1,0 +1,79 @@
+table 'MS365 Health Overview'
+	lineageTag: c9f6d943-09b0-48cc-8f9c-1c3bfd95f470
+
+	measure 'Service Availability %1' = ```
+			
+			VAR DownService = CALCULATE(DISTINCTCOUNT('MS365 Health Overview'[id]), 'MS365 Health Overview'[status] = "serviceDegradation")
+			VAR CountServices = IF(DownService > 0, DISTINCTCOUNT('MS365 Health Overview'[service]))
+			RETURN
+			1- 
+			DIVIDE(
+			   DownService
+			  ,CountServices
+			) 
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: b79b076b-df5e-453b-8753-79412033f2f3
+
+	column service
+		dataType: string
+		lineageTag: f81d4b1f-3f85-4d0d-a64e-0d9ba723007c
+		summarizeBy: none
+		sourceColumn: service
+
+		annotation SummarizationSetBy = Automatic
+
+	column id
+		dataType: string
+		lineageTag: a41a7f67-ae1d-490e-84d2-3a3d585f9796
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 11194a46-9e26-43d5-a5a8-3583e1154fb6
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column db_loading_date
+		dataType: string
+		lineageTag: 7dec416c-8886-4d81-a922-7b6a949553b9
+		summarizeBy: none
+		sourceColumn: db_loading_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Email Count' =
+			
+			VAR CurrentService = 'MS365 Health Overview'[service]
+			RETURN
+			CALCULATE(
+			    DISTINCTCOUNT('M365 User License'[Email]),
+			    FILTER(
+			        'MS365 Health Overview (2)',
+			        'MS365 Health Overview (2)'[Inner Join - SKU to health service] = CurrentService
+			    ))
+		formatString: 0
+		lineageTag: 52da5d47-aab8-40d9-b234-4630d522c572
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'MS365 Health Overview' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("<YOUR_SQL_SERVER>,<PORT>", [MultiSubnetFailover=true]),
+				    <YOUR_DATABASE> = Source{[Name="<YOUR_DATABASE>"]}[Data],
+				    dbo_M365_health_overview = <YOUR_DATABASE>{[Schema="dbo",Item="M365_health_overview"]}[Data]
+				in
+				    dbo_M365_health_overview
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

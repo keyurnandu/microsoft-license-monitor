@@ -1,0 +1,532 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "438cdb50c98e6a0cc972",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 690.25641025641028,
+    "width": 1085.1282051282051
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "M365 SKU Mapping"
+                    }
+                  },
+                  "Property": "ProductName"
+                }
+              },
+              "queryRef": "M365 SKU Mapping.ProductName",
+              "nativeQueryRef": "ProductName"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "M365 Consumption"
+                    }
+                  },
+                  "Property": "SkuId"
+                }
+              },
+              "queryRef": "M365 Consumption.SkuId",
+              "nativeQueryRef": "SkuId"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "M365 Consumption"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "db_loading_date"
+                        }
+                      },
+                      "Hierarchy": "Date Hierarchy"
+                    }
+                  },
+                  "Level": "Year"
+                }
+              },
+              "queryRef": "M365 Consumption.db_loading_date.Variation.Date Hierarchy.Year",
+              "nativeQueryRef": "db_loading_date Year"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "M365 Consumption"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "db_loading_date"
+                        }
+                      },
+                      "Hierarchy": "Date Hierarchy"
+                    }
+                  },
+                  "Level": "Month"
+                }
+              },
+              "queryRef": "M365 Consumption.db_loading_date.Variation.Date Hierarchy.Month",
+              "nativeQueryRef": "db_loading_date Month"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "M365 Consumption"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "db_loading_date"
+                        }
+                      },
+                      "Hierarchy": "Date Hierarchy"
+                    }
+                  },
+                  "Level": "Day"
+                }
+              },
+              "queryRef": "M365 Consumption.db_loading_date.Variation.Date Hierarchy.Day",
+              "nativeQueryRef": "db_loading_date Day"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "M365 Consumption"
+                        }
+                      },
+                      "Property": "EnabledUnits"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(M365 Consumption.EnabledUnits)",
+              "nativeQueryRef": "Enabled Units",
+              "displayName": "Enabled Units"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "M365 Consumption"
+                        }
+                      },
+                      "Property": "ConsumedUnits"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(M365 Consumption.ConsumedUnits)",
+              "nativeQueryRef": "Consumed Units",
+              "displayName": "Consumed Units"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "M365 Consumption"
+                    }
+                  },
+                  "Property": "M365 Pricing.Cost"
+                }
+              },
+              "queryRef": "Sum(M365 Consumption.M365 Pricing.Cost)",
+              "nativeQueryRef": "M365 Pricing.Cost1",
+              "displayName": "Unit Cost"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "M365 Consumption"
+                        }
+                      },
+                      "Property": "M365 Pricing.ValidityStartDate"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(M365 Consumption.M365 Pricing.ValidityStartDate)",
+              "nativeQueryRef": "Cost Start",
+              "displayName": "Cost Start"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "M365 Consumption"
+                        }
+                      },
+                      "Property": "M365 Pricing.ValidityEndDate"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(M365 Consumption.M365 Pricing.ValidityEndDate)",
+              "nativeQueryRef": "Cost End",
+              "displayName": "Cost End"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "M365 Consumption"
+                    }
+                  },
+                  "Property": "Usage Percent"
+                }
+              },
+              "queryRef": "M365 Consumption.Usage Percent",
+              "nativeQueryRef": "Usage Percent"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "M365 Consumption"
+                        }
+                      },
+                      "Property": "Total $"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(M365 Consumption.Total $)",
+              "nativeQueryRef": "Total $"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "HierarchyLevel": {
+                "Expression": {
+                  "Hierarchy": {
+                    "Expression": {
+                      "PropertyVariationSource": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "M365 Consumption"
+                          }
+                        },
+                        "Name": "Variation",
+                        "Property": "db_loading_date"
+                      }
+                    },
+                    "Hierarchy": "Date Hierarchy"
+                  }
+                },
+                "Level": "Year"
+              }
+            },
+            "direction": "Ascending"
+          },
+          {
+            "field": {
+              "HierarchyLevel": {
+                "Expression": {
+                  "Hierarchy": {
+                    "Expression": {
+                      "PropertyVariationSource": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "M365 Consumption"
+                          }
+                        },
+                        "Name": "Variation",
+                        "Property": "db_loading_date"
+                      }
+                    },
+                    "Hierarchy": "Date Hierarchy"
+                  }
+                },
+                "Level": "Month"
+              }
+            },
+            "direction": "Ascending"
+          },
+          {
+            "field": {
+              "HierarchyLevel": {
+                "Expression": {
+                  "Hierarchy": {
+                    "Expression": {
+                      "PropertyVariationSource": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "M365 Consumption"
+                          }
+                        },
+                        "Name": "Variation",
+                        "Property": "db_loading_date"
+                      }
+                    },
+                    "Hierarchy": "Date Hierarchy"
+                  }
+                },
+                "Level": "Day"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "FillRule": {
+                      "Input": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "M365 Consumption"
+                            }
+                          },
+                          "Property": "Usage Percent"
+                        }
+                      },
+                      "FillRule": {
+                        "linearGradient3": {
+                          "min": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#FF5832'"
+                              }
+                            },
+                            "value": {
+                              "Literal": {
+                                "Value": "0D"
+                              }
+                            }
+                          },
+                          "mid": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#EEFA6B'"
+                              }
+                            }
+                          },
+                          "max": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#9EF88E'"
+                              }
+                            },
+                            "value": {
+                              "Literal": {
+                                "Value": "1D"
+                              }
+                            }
+                          },
+                          "nullColoringStrategy": {
+                            "strategy": {
+                              "Literal": {
+                                "Value": "'asZero'"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "M365 Consumption.Usage Percent"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "163.91459055893088D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "M365 SKU Mapping.ProductName"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.3
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "7D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Usage Overview'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

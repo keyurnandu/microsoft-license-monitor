@@ -1,0 +1,76 @@
+table 'M365 License'
+	lineageTag: 75660db4-b844-41a4-b410-4478ad3f0fdc
+
+	column UserId
+		dataType: string
+		lineageTag: b64a6d19-87fd-4f19-bf9f-a22f9a21cb0c
+		summarizeBy: none
+		sourceColumn: UserId
+
+		annotation SummarizationSetBy = Automatic
+
+	column SkuId
+		dataType: string
+		lineageTag: 21d4b0e2-e296-4df1-9ae9-defafb9749b1
+		summarizeBy: none
+		sourceColumn: SkuId
+
+		annotation SummarizationSetBy = Automatic
+
+	column ServicePlanID
+		dataType: string
+		lineageTag: 70e70893-2f84-4229-9220-045ce8573beb
+		summarizeBy: none
+		sourceColumn: ServicePlanID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ServicePlanName
+		dataType: string
+		lineageTag: 2420e3f7-b8d6-476f-a0a1-4b4f4a2c952b
+		summarizeBy: none
+		sourceColumn: ServicePlanName
+
+		annotation SummarizationSetBy = Automatic
+
+	column TenantId
+		dataType: string
+		lineageTag: 76ecdfb7-b449-401b-8a6a-902cd34ac6e2
+		summarizeBy: none
+		sourceColumn: TenantId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: b7c5becf-d802-4833-8a08-ae5f422d9c98
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column TenantName
+		dataType: string
+		lineageTag: abe74a0a-5a24-464d-ac44-9699202dcbcd
+		summarizeBy: none
+		sourceColumn: TenantName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'M365 License' = m
+		mode: import
+		source = ```
+				let
+				    Source = Sql.Database("<YOUR_SQL_SERVER>,<PORT>", "<YOUR_DATABASE>"),
+				    Custom1 = Value.NativeQuery(Source, "SELECT DISTINCT ld.UserId, ld.SkuId, ld.ServicePlanID, ld.ServicePlanName, ld.TenantId, ud.Email, t.TenantName
+				    FROM M365_license_data ld  
+				    LEFT JOIN M365_user_data ud ON ld.UserId = ud.UserId  
+				    LEFT JOIN M365_tenant t ON t.TenantId = ld.TenantId")
+				in
+				    Custom1
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

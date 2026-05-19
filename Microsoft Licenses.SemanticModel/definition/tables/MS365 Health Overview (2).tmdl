@@ -1,0 +1,113 @@
+table 'MS365 Health Overview (2)'
+	lineageTag: 251d2da1-9e4a-4005-a36a-af2bc1a31469
+
+	column service
+		dataType: string
+		lineageTag: f9580087-5a8b-4569-8b8d-292c03c17880
+		summarizeBy: none
+		sourceColumn: service
+
+		annotation SummarizationSetBy = Automatic
+
+	column id
+		dataType: string
+		lineageTag: ce901951-c8c4-4d9a-9a3e-93482cdad85e
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 80eded65-8795-4329-bd34-1c691cfd8b76
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column db_loading_date
+		dataType: string
+		lineageTag: b44a7a82-4602-4c6e-90cd-125e30b6739d
+		summarizeBy: none
+		sourceColumn: db_loading_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inner Join - SKU to health service'
+		dataType: string
+		lineageTag: 44619e6c-07d1-431d-b713-67300bb18648
+		summarizeBy: none
+		sourceColumn: Inner Join - SKU to health service
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Service to SKU (USE THIS)'
+		dataType: string
+		lineageTag: 7c461159-40cd-4ea0-9012-a04f24b33259
+		summarizeBy: none
+		sourceColumn: Service to SKU (USE THIS)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'MS365 Health Overview (2)' = m
+		mode: import
+		source = ```
+				let
+				    Source = Sql.Databases("<YOUR_SQL_SERVER>,<PORT>", [MultiSubnetFailover=true]),
+				    <YOUR_DATABASE> = Source{[Name="<YOUR_DATABASE>"]}[Data],
+				    dbo_M365_health_overview = <YOUR_DATABASE>{[Schema="dbo",Item="M365_health_overview"]}[Data],
+				    #"Merged Queries" = Table.FuzzyNestedJoin(dbo_M365_health_overview, {"service"}, #"M365 SKU Mapping", {"ServiceName"}, "M365 SKU Mapping", JoinKind.FullOuter, [IgnoreCase=true, IgnoreSpace=true, Threshold=0.6]),
+				    #"Expanded M365 SKU Mapping" = Table.ExpandTableColumn(#"Merged Queries", "M365 SKU Mapping", {"ServiceName"}, {"M365 SKU Mapping.ServiceName"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Expanded M365 SKU Mapping",{{"M365 SKU Mapping.ServiceName", "Inner Join - SKU to health service"}}),
+				    Custom = Table.AddColumn(#"Renamed Columns", "Service to SKU (USE THIS)", each if [service] is null then 
+				let
+				        raw = Text.Lower([#"Inner Join - SKU to health service"]) 
+				in
+				
+				//if Text.Contains(raw, "retired") then "Unmapped" else
+				if Text.Contains(raw, "exchange") then "Exchange Online" else
+				if Text.Contains(raw, "entra") or Text.Contains(raw, "aad_") or Text.Contains(raw, "azure active directory") then "Microsoft Entra" else
+				if Text.Contains(raw, "sharepoint") then "SharePoint Online" else
+				if Text.Contains(raw, "dynamics") then "Dynamics 365 Apps" else
+				if Text.Contains(raw, "mobile device management") then "Mobile Device Management for Office 365" else
+				if Text.Contains(raw, "planner") or Text.Contains(raw, "todo") then "Planner" else
+				if Text.Contains(raw, "sway") then "Sway" else
+				if Text.Contains(raw, "power bi") then "Power BI" else
+				if Text.Contains(raw, "intune") or Text.Contains(raw, "endpoint") then "Microsoft Intune" else
+				if Text.Contains(raw, "finance and operations") then "Finance and Operations Apps" else
+				 if Text.Contains(raw, "onedrive") then "Microsoft OneDrive" else
+				 if Text.Contains(raw, "teams") or Text.Contains(raw, "staffhub") then "Microsoft Teams" else
+				if Text.Contains(raw, "bookings") then "Microsoft Bookings" else
+				 if Text.Contains(raw, "office online") or Text.Contains(raw, "for the web") then "Microsoft 365 for the web" else
+				        if Text.Contains(raw, "business central") then "Dynamics 365 Business Central" else
+				        if Text.Contains(raw, "proplus") or Text.Contains(raw, "microsoft 365") or Text.Contains(raw, "office subscription") then "Microsoft 365 apps" else
+				        if Text.Contains(raw, "powerapps") or Text.Contains(raw, "power apps") then "Power Apps" else
+				        if Text.Contains(raw, "common data service") or Text.Contains(raw, "dataverse") then "Microsoft Dataverse" else
+				        if Text.Contains(raw, "power platform") or Text.Contains(raw, "cci bots") then "Power Platform" else
+				        if Text.Contains(raw, "power automate") or Text.Contains(raw, "flow") then "Microsoft Power Automate" else
+				        if Text.Contains(raw, "power automate for office") then "Microsoft Power Automate in Microsoft 365" else
+				        if Text.Contains(raw, "forms") then "Microsoft Forms" else
+				        if Text.Contains(raw, "defender") or Text.Contains(raw, "security") or Text.Contains(raw, "insider risk") then "Microsoft Defender XDR" else
+				        if Text.Contains(raw, "project online") then "Project Online" else
+				        if Text.Contains(raw, "project for the web") or Text.Contains(raw, "project operations") then "Project for the web" else
+				        if Text.Contains(raw, "stream") then "Microsoft Stream" else
+				        if Text.Contains(raw, "universal print") then "Universal Print" else
+				        if Text.Contains(raw, "viva") then "Microsoft Viva" else
+				        if Text.Contains(raw, "windows 365") then "Windows 365" else
+				        if Text.Contains(raw, "autopatch") then "Windows Autopatch" else
+				        if Text.Contains(raw, "copilot") then "Microsoft Copilot (Microsoft 365)" else
+				        if Text.Contains(raw, "purview") or Text.Contains(raw, "information protection") or Text.Contains(raw, "compliance") then "Microsoft Purview" else
+				        if Text.Contains(raw, "clipchamp") then "Microsoft Clipchamp" else
+				        "Unmapped"
+				else [service]),
+				    #"Uppercased Text" = Table.TransformColumns(Custom,{{"Service to SKU (USE THIS)", Text.Upper, type text}, {"Inner Join - SKU to health service", Text.Upper, type text}}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Uppercased Text",{{"Service to SKU (USE THIS)", Text.Proper, type text}, {"Inner Join - SKU to health service", Text.Proper, type text}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Capitalized Each Word", {"Inner Join - SKU to health service", "Service to SKU (USE THIS)"})
+				in
+				    #"Removed Duplicates"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

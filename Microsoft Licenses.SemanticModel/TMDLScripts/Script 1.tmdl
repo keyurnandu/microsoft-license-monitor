@@ -1,0 +1,159 @@
+createOrReplace
+
+	table 'M365 User License'
+		lineageTag: 7ff038c6-2218-429e-85cd-9f73e4f8dcc4
+
+		column UserId
+			dataType: string
+			lineageTag: 3df377b7-7f13-4fcd-bb90-2b53ce378732
+			summarizeBy: none
+			sourceColumn: UserId
+
+			annotation SummarizationSetBy = Automatic
+
+		column SkuId
+			dataType: string
+			lineageTag: 57b42d0f-e813-4b76-8c07-332bcc2f8d19
+			summarizeBy: none
+			sourceColumn: SkuId
+
+			annotation SummarizationSetBy = Automatic
+
+		column SkuPartNumber
+			dataType: string
+			lineageTag: 28b6211d-7006-44e6-a600-8eb4680e17bf
+			summarizeBy: none
+			sourceColumn: SkuPartNumber
+
+			annotation SummarizationSetBy = Automatic
+
+		column ServicePlanID
+			dataType: string
+			lineageTag: 441f66b1-c5ff-47b6-b7a2-c486633b9863
+			summarizeBy: none
+			sourceColumn: ServicePlanID
+
+			annotation SummarizationSetBy = Automatic
+
+		column ServicePlanName
+			dataType: string
+			lineageTag: 8804e8ea-0412-46ec-ab40-9dadff84f72c
+			summarizeBy: none
+			sourceColumn: ServicePlanName
+
+			annotation SummarizationSetBy = Automatic
+
+		column ProvisioningStatus
+			dataType: string
+			lineageTag: 47c9b766-153a-4788-9761-f4ab66fe3dad
+			summarizeBy: none
+			sourceColumn: ProvisioningStatus
+
+			annotation SummarizationSetBy = Automatic
+
+		column db_loading_date
+			dataType: dateTime
+			formatString: Long Date
+			lineageTag: b48beb8e-8fbe-4c45-a201-7a19e12fc1c5
+			summarizeBy: none
+			sourceColumn: db_loading_date
+
+			variation Variation
+				isDefault
+				relationship: 1bd08eb8-7f54-4377-a0ae-b68b62879f55
+				defaultHierarchy: LocalDateTable_997450aa-24fc-4939-8d18-5994a5ecf437.'Date Hierarchy'
+
+			annotation SummarizationSetBy = Automatic
+
+			annotation UnderlyingDateTimeDataType = Date
+
+		column FirstName
+			dataType: string
+			lineageTag: bfac380e-0337-458a-9643-9961c686c2b3
+			summarizeBy: none
+			sourceColumn: FirstName
+
+			annotation SummarizationSetBy = Automatic
+
+		column LastName
+			dataType: string
+			lineageTag: b456523f-a78e-447b-bb02-150287d8a33d
+			summarizeBy: none
+			sourceColumn: LastName
+
+			annotation SummarizationSetBy = Automatic
+
+		column Email
+			dataType: string
+			lineageTag: d46aa9e0-c6e4-4517-87e5-569905df5045
+			summarizeBy: none
+			sourceColumn: Email
+
+			annotation SummarizationSetBy = Automatic
+
+		column OfficeLocation
+			dataType: string
+			lineageTag: 17954b65-7f83-4749-8e7d-e80972aa10e2
+			summarizeBy: none
+			sourceColumn: OfficeLocation
+
+			annotation SummarizationSetBy = Automatic
+
+		column JobTitle
+			dataType: string
+			lineageTag: a7d91e84-2779-494b-8883-a14fe7c0e464
+			summarizeBy: none
+			sourceColumn: JobTitle
+
+			annotation SummarizationSetBy = Automatic
+
+		column TenantId
+			dataType: string
+			lineageTag: d1bcb7f1-d7bd-40df-874b-774dd35d210c
+			summarizeBy: none
+			sourceColumn: TenantId
+
+			annotation SummarizationSetBy = Automatic
+
+		column 'TenantId.1'
+			dataType: string
+			lineageTag: c23d6140-6ed7-44c7-94d6-d68258bf3c85
+			summarizeBy: none
+			sourceColumn: TenantId.1
+
+			annotation SummarizationSetBy = Automatic
+
+		column 'User Unit Cost' = ```
+				
+				
+				SUMX(
+				    FILTER(
+				        'M365 Consumption',
+				        'M365 Consumption'[SkuId] = 'M365 User License'[SkuId]
+				    )
+				, 'M365 Consumption'[M365 Pricing.Cost] 
+				)
+				```
+			lineageTag: 579f161f-66fa-491c-946a-b702c547608e
+			summarizeBy: sum
+
+			annotation SummarizationSetBy = Automatic
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		partition 'M365 User License' = m
+			mode: import
+			source =
+					let
+					    Source = Sql.Databases("calcium-kr.corp.adobe.com,1452", [MultiSubnetFailover=true]),
+					    VMOSAMRPT_PRD = Source{[Name="VMOSAMRPT_PRD"]}[Data],
+					    dbo_M365_license_data = VMOSAMRPT_PRD{[Schema="dbo",Item="M365_license_data"]}[Data],
+					    #"Merged Queries" = Table.NestedJoin(dbo_M365_license_data, {"UserId", "TenantId"}, #"M365 User", {"UserId", "TenantId"}, "M365 User", JoinKind.LeftOuter),
+					    #"Expanded M365 User" = Table.ExpandTableColumn(#"Merged Queries", "M365 User", {"FirstName", "LastName", "Email", "OfficeLocation", "JobTitle", "TenantId"}, {"FirstName", "LastName", "Email", "OfficeLocation", "JobTitle", "TenantId.1"})
+					in
+					    #"Expanded M365 User"
+
+		annotation PBI_NavigationStepName = Navigation
+
+		annotation PBI_ResultType = Table
+

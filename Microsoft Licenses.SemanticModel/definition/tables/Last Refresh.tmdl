@@ -1,0 +1,29 @@
+table 'Last Refresh'
+	lineageTag: 4ac042ee-e941-4f3e-a060-f1081c5c128d
+
+	column LastRefresh
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 75963c94-fad0-41f1-98ba-89ca7af4de4d
+		summarizeBy: none
+		sourceColumn: LastRefresh
+
+		variation Variation
+			isDefault
+			relationship: 1267f33e-54fa-4efb-89ac-90ada201ad57
+			defaultHierarchy: LocalDateTable_39fc557d-ae83-4f3a-82bf-30e59fe051e7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Last Refresh' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table[LastRefresh=datetime], {{DateTime.LocalNow()}})
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

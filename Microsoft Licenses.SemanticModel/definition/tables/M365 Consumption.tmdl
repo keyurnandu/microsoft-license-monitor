@@ -1,0 +1,452 @@
+table 'M365 Consumption'
+	lineageTag: 1d48595e-93bf-4564-a727-4ce026127c33
+
+	measure 'Usage Percent' = IF( SUMX('M365 Consumption','M365 Consumption'[EnabledUnits]) > 0, SUM('M365 Consumption'[ConsumedUnits]) / SUM('M365 Consumption'[EnabledUnits]), BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 40ddf861-57f0-44af-8264-9f8ffed56d7f
+
+	measure 'Monthly Reservations' = ```
+			
+			 VAR FirstDayOfMonth = CALCULATE( FIRSTDATE('M365 Consumption'[db_loading_date]) , 
+			 ALLEXCEPT('M365 SKU Mapping','M365 SKU Mapping'[ProductName]), 
+			 VALUES('M365 Consumption'[db_loading_date].[Month]))
+			 
+			 VAR LastDayOfMonth = CALCULATE( LASTDATE('M365 Consumption'[db_loading_date]), 
+			 ALLEXCEPT('M365 SKU Mapping','M365 SKU Mapping'[ProductName]), 
+			 VALUES('M365 Consumption'[db_loading_date].[Month]) )
+			 
+			 VAR EnabledStart = 
+			 --IF([Cost] <> 0, 
+			 CALCULATE( SUM('M365 Consumption'[EnabledUnits]), 
+			 'M365 Consumption'[db_loading_date] = FirstDayOfMonth, 
+			 ALLEXCEPT('M365 SKU Mapping','M365 SKU Mapping'[ProductName])  )  
+			  --,
+			  --0)
+			 
+			VAR EnabledEnd = 
+			-- IF( [Cost] <> 0, 
+			 CALCULATE( SUM('M365 Consumption'[EnabledUnits]), 
+			 'M365 Consumption'[db_loading_date] = LastDayOfMonth, 
+			 ALLEXCEPT('M365 SKU Mapping','M365 SKU Mapping'[ProductName]) )
+			 --,
+			 --0)
+			 
+			 RETURN EnabledEnd - EnabledStart
+			```
+		formatString: 0
+		lineageTag: 3562c05d-6eae-4555-a92b-d07a40292167
+
+	measure 'Monthly Reservations Cost' = ```
+			
+			SUMX(
+			    VALUES('M365 SKU Mapping'[ProductName]),
+			    IF([Monthly Reservations] > 0, [Monthly Reservations] * [Cost], 0)
+			)
+			
+			```
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 0193bdc8-84a1-412f-96d5-e7ac74c25cd4
+
+	measure Cost = ```
+			CALCULATE(SELECTEDVALUE('M365 Consumption'[M365 Pricing.Cost]),  ALLEXCEPT('M365 SKU Mapping','M365 SKU Mapping'[ProductName]))  
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 96e597dd-663e-4ea8-9ef1-f0e4d50de0bf
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Annual Contract Impact' =
+			
+			SUMX(
+			    ADDCOLUMNS(
+			        VALUES('M365 Consumption'[Reservation Date]),
+			        "Year",
+			            IF(
+			                MONTH('M365 Consumption'[Reservation Date]) >= 4,
+			                YEAR('M365 Consumption'[Reservation Date]),
+			                YEAR('M365 Consumption'[Reservation Date]) - 1
+			            )
+			    ),
+			    VAR CurrentYear = [Year]
+			    VAR ReservationDate = 'M365 Consumption'[Reservation Date]
+			    VAR ReservationMonth = MONTH(ReservationDate)
+			    VAR RemainingMonths =
+			        IF(
+			            ReservationMonth >= 4,
+			            12 - ReservationMonth + 3,
+			            3 - ReservationMonth
+			        )
+			    RETURN
+			        [Monthly Reservations Cost] * RemainingMonths
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: ba925a84-06ff-4c4f-8d6b-98fb8b5e0453
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Measure = ```
+			
+			 VAR FirstDayOfMonth = CALCULATE( FIRSTDATE('M365 Consumption'[db_loading_date]), 
+			 ALLEXCEPT('M365 SKU Mapping','M365 SKU Mapping'[ProductName]), 
+			 VALUES('M365 Consumption'[db_loading_date].[Month]) ) 
+			 
+			 VAR LastDayOfMonth = CALCULATE( LASTDATE('M365 Consumption'[db_loading_date]), 
+			 ALLEXCEPT('M365 SKU Mapping','M365 SKU Mapping'[ProductName]), 
+			 VALUES('M365 Consumption'[db_loading_date].[Month]) ) 
+			
+			VAR EnabledStart = 
+			 IF([Cost] <> 0, 
+			 CALCULATE( SUM('M365 Consumption'[EnabledUnits]), 
+			 'M365 Consumption'[db_loading_date] = FirstDayOfMonth, 
+			 ALLEXCEPT('M365 SKU Mapping','M365 SKU Mapping'[ProductName])  )  
+			  ,
+			  0)
+			 
+			 VAR EnabledEnd = 
+			 IF( [Cost] <> 0, 
+			 CALCULATE( SUM('M365 Consumption'[EnabledUnits]), 
+			 'M365 Consumption'[db_loading_date] = LastDayOfMonth, 
+			 ALLEXCEPT('M365 SKU Mapping','M365 SKU Mapping'[ProductName]) )
+			 ,
+			 0)
+			 
+			 RETURN EnabledEnd - EnabledStart
+			```
+		formatString: 0
+		lineageTag: 72207e08-e5ba-4dbb-87ad-da6318bc6868
+
+	column SkuId
+		dataType: string
+		lineageTag: 03839e9f-5b83-4e06-bc96-eed95499bc92
+		summarizeBy: none
+		sourceColumn: SkuId
+
+		annotation SummarizationSetBy = Automatic
+
+	column SkuPartNumber
+		dataType: string
+		lineageTag: c6019016-e162-48e4-9737-27a20d35ea66
+		summarizeBy: none
+		sourceColumn: SkuPartNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column ConsumedUnits
+		dataType: int64
+		formatString: 0
+		lineageTag: 71472ccd-2f22-4fb0-8f7a-7ae40c5921be
+		summarizeBy: sum
+		sourceColumn: ConsumedUnits
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnabledUnits
+		dataType: int64
+		formatString: 0
+		lineageTag: 18413a3b-7eb9-4b72-98af-99d0d54fb555
+		summarizeBy: sum
+		sourceColumn: EnabledUnits
+
+		annotation SummarizationSetBy = Automatic
+
+	column LockedOutUnits
+		dataType: int64
+		formatString: 0
+		lineageTag: e684469f-0803-4e7f-8d13-a0e98d2c141e
+		summarizeBy: sum
+		sourceColumn: LockedOutUnits
+
+		annotation SummarizationSetBy = Automatic
+
+	column SuspendedUnits
+		dataType: int64
+		formatString: 0
+		lineageTag: 06a6efcc-dd6d-408f-8cc6-647f78d4b590
+		summarizeBy: sum
+		sourceColumn: SuspendedUnits
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarningUnits
+		dataType: int64
+		formatString: 0
+		lineageTag: 7cadc1eb-9c05-4b61-b35e-23d75bc333e2
+		summarizeBy: sum
+		sourceColumn: WarningUnits
+
+		annotation SummarizationSetBy = Automatic
+
+	column CapabilityStatus
+		dataType: string
+		lineageTag: 1a335f24-b5f8-4dae-8f13-4a0e42ba0d48
+		summarizeBy: none
+		sourceColumn: CapabilityStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column db_loading_date
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		lineageTag: c41c4c7c-aec8-454e-bcba-b012cb5bf9c0
+		summarizeBy: none
+		sourceColumn: db_loading_date
+
+		variation Variation
+			isDefault
+			relationship: 30ceeaa4-0394-4ae2-97f8-4b6d1d8561ce
+			defaultHierarchy: LocalDateTable_5e261a48-7fe5-486a-b721-36c9dfc103ba.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Total $' = ```
+			
+			VAR ConsumedUnits =
+			CALCULATE(
+			    SUM('M365 Consumption'[ConsumedUnits]), 
+			    LASTDATE('M365 Consumption'[db_loading_date]),
+			    ALLEXCEPT('M365 Consumption','M365 Consumption'[SkuId]))  
+			     
+			VAR PriceByProduct = 
+			    'M365 Consumption'[M365 Pricing.Cost]
+			
+			Return ConsumedUnits * PriceByProduct
+			```
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: dab3f04a-7ab6-42bd-8111-3db68cdb86a2
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'M365 Pricing.Cost'
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: c47598e3-5ee4-46bb-91e9-1bf3f8239689
+		summarizeBy: sum
+		sourceColumn: M365 Pricing.Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'M365 Pricing.ValidityStartDate'
+		dataType: dateTime
+		formatString: mm/dd/yy
+		lineageTag: b27da89f-b102-40b7-abdf-5954ebf41333
+		summarizeBy: none
+		sourceColumn: M365 Pricing.ValidityStartDate
+
+		variation Variation
+			isDefault
+			relationship: 3dbb5d82-2869-4100-bdfb-f200ae7b1711
+			defaultHierarchy: LocalDateTable_76fa5e2a-e536-4271-927d-42ae2aa2bb0b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'M365 Pricing.ValidityEndDate'
+		dataType: dateTime
+		formatString: mm/dd/yy
+		lineageTag: 580c0d79-15c9-4058-a1a6-3092c32c7f14
+		summarizeBy: none
+		sourceColumn: M365 Pricing.ValidityEndDate
+
+		variation Variation
+			isDefault
+			relationship: 54de13f9-8cd8-463b-9df9-4e0ca9f4dc0d
+			defaultHierarchy: LocalDateTable_88098f8a-194e-49f0-9598-e7ec851e77ab.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column TenantId
+		dataType: string
+		lineageTag: d1f69656-bf7f-417a-a9c8-04ec114b0c1c
+		summarizeBy: none
+		sourceColumn: TenantId
+
+		annotation SummarizationSetBy = Automatic
+
+	column TenantName
+		dataType: string
+		lineageTag: 9b634a31-c5ed-45c5-be80-72dfd071f085
+		summarizeBy: none
+		sourceColumn: TenantName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reservation Date' = ```
+			
+			VAR FirstDayOfMonth =
+			    CALCULATE(
+			        STARTOFMONTH('M365 Consumption'[db_loading_date]),
+			        ALLEXCEPT('M365 SKU Mapping', 'M365 SKU Mapping'[ProductName])
+			    )
+			
+			VAR LastDayOfMonth =
+			    CALCULATE(
+			        ENDOFMONTH('M365 Consumption'[db_loading_date]),
+			        ALLEXCEPT('M365 SKU Mapping', 'M365 SKU Mapping'[ProductName])
+			    )
+			
+			RETURN
+			    FirstDayOfMonth  -- or LastDayOfMonth
+			
+			
+			```
+		formatString: "YYYY MMMM "
+		lineageTag: 59c385e3-f3ea-4727-9fe4-d1b77270d5bc
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 4403ea1e-5a54-4dfe-bbac-b7a931d02504
+			defaultHierarchy: LocalDateTable_c9d069af-a22b-4322-b195-0231255b6519.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column PricingId
+		dataType: int64
+		formatString: 0
+		lineageTag: 4331ffc6-8f97-44c5-bb5b-849b84ad3596
+		summarizeBy: count
+		sourceColumn: PricingId
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit Cost 0' = ```
+			
+			 VAR FirstDayOfMonth = CALCULATE( FIRSTDATE('M365 Consumption'[db_loading_date]), 
+			 ALLEXCEPT('M365 SKU Mapping','M365 SKU Mapping'[ProductName]), 
+			 VALUES('M365 Consumption'[db_loading_date].[Month]) ) 
+			 
+			 VAR LastDayOfMonth = CALCULATE( LASTDATE('M365 Consumption'[db_loading_date]), 
+			 ALLEXCEPT('M365 SKU Mapping','M365 SKU Mapping'[ProductName]), 
+			 VALUES('M365 Consumption'[db_loading_date].[Month]) ) 
+			
+			
+			VAR EnabledStart = 
+			 CALCULATE( SUM('M365 Consumption'[EnabledUnits]), 
+			 'M365 Consumption'[db_loading_date] = FirstDayOfMonth, 
+			 ALLEXCEPT('M365 SKU Mapping','M365 SKU Mapping'[ProductName])  )  
+			  
+			 
+			 VAR EnabledEnd = 
+			 CALCULATE( SUM('M365 Consumption'[EnabledUnits]), 
+			 'M365 Consumption'[db_loading_date] = LastDayOfMonth, 
+			 ALLEXCEPT('M365 SKU Mapping','M365 SKU Mapping'[ProductName]) )
+			 
+			 
+			 RETURN IF('M365 Consumption'[M365 Pricing.Cost] <> 0,  EnabledEnd - EnabledStart, 1) // Filter out IS 0 to see all reservations with $0 unit cost
+			```
+		formatString: 0
+		lineageTag: 25caca37-4970-48a1-bba0-af57f4ecb9a9
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cost1 = ```
+			CALCULATE(SELECTEDVALUE('M365 Consumption'[M365 Pricing.Cost]),  ALLEXCEPT('M365 SKU Mapping','M365 SKU Mapping'[SkuId]))  
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: d876eed4-18d4-4082-8dbf-03b929b57d3e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'M365 Pricing.CostCenter'
+		dataType: string
+		lineageTag: 457e8171-a6c0-4f55-b08a-b6f3220beb71
+		summarizeBy: none
+		sourceColumn: M365 Pricing.CostCenter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'M365 Pricing.FunctionalController'
+		dataType: string
+		lineageTag: 1c4f4003-e4bf-421d-87b9-0121cd4953bf
+		summarizeBy: none
+		sourceColumn: M365 Pricing.FunctionalController
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'M365 Pricing.ProductFamily'
+		dataType: string
+		lineageTag: 5794151c-c790-4f2c-aaa9-e734d283ce70
+		summarizeBy: none
+		sourceColumn: M365 Pricing.ProductFamily
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'M365 Pricing.CCManager'
+		dataType: string
+		lineageTag: 79bbc5ca-a327-4000-9b04-6f4b03b63c78
+		summarizeBy: none
+		sourceColumn: M365 Pricing.CCManager
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'M365 Pricing.ProductOwner'
+		dataType: string
+		lineageTag: 482ae3ef-5397-47ad-962a-56c606477e61
+		summarizeBy: none
+		sourceColumn: M365 Pricing.ProductOwner
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Distinct Cost Center.Function Control Name'
+		dataType: string
+		lineageTag: 5073ac02-03d1-459e-853d-eee24fa0081a
+		summarizeBy: none
+		sourceColumn: Distinct Cost Center.Function Control Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Distinct Cost Center.Functional Controller Email'
+		dataType: string
+		lineageTag: f20dfda9-5677-4544-af2f-e6938f1476f4
+		summarizeBy: none
+		sourceColumn: Distinct Cost Center.Functional Controller Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Distinct Cost Center.CC Manager Email'
+		dataType: string
+		lineageTag: bea8bc25-b2d9-4168-ba5b-fc0e48ea6735
+		summarizeBy: none
+		sourceColumn: Distinct Cost Center.CC Manager Email
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'M365 Consumption' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("<YOUR_SQL_SERVER>,<PORT>", [MultiSubnetFailover=true]),
+				    <YOUR_DATABASE> = Source{[Name="<YOUR_DATABASE>"]}[Data],
+				    dbo_M365_sku_consumption_data = <YOUR_DATABASE>{[Schema="dbo",Item="M365_sku_consumption_data"]}[Data],
+				    #"Merged Queries" = Table.NestedJoin(dbo_M365_sku_consumption_data, {"PricingId"}, #"M365 Pricing", {"PricingId"}, "M365 Pricing", JoinKind.LeftOuter),
+				    #"Expanded M365 Pricing" = Table.ExpandTableColumn(#"Merged Queries", "M365 Pricing", {"Cost", "ValidityStartDate", "ValidityEndDate", "FunctionalController", "CostCenter"}, {"M365 Pricing.Cost", "M365 Pricing.ValidityStartDate", "M365 Pricing.ValidityEndDate", "M365 Pricing.FunctionalController", "M365 Pricing.CostCenter"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Expanded M365 Pricing","",null,Replacer.ReplaceValue,{"M365 Pricing.FunctionalController"}),
+				    #"Merged Queries1" = Table.NestedJoin(#"Replaced Value", {"SkuId"}, #"M365 Pricing", {"SkuId"}, "M365 Pricing", JoinKind.LeftOuter),
+				    #"Expanded M365 Pricing1" = Table.ExpandTableColumn(#"Merged Queries1", "M365 Pricing", {"ProductFamily", "CCManager", "ProductOwner"}, {"M365 Pricing.ProductFamily", "M365 Pricing.CCManager", "M365 Pricing.ProductOwner"}),
+				    #"Merged Queries2" = Table.NestedJoin(#"Expanded M365 Pricing1", {"M365 Pricing.CostCenter"}, #"Distinct Cost Center", {"Cost Center"}, "Distinct Cost Center", JoinKind.LeftOuter),
+				    #"Expanded Distinct Cost Center" = Table.ExpandTableColumn(#"Merged Queries2", "Distinct Cost Center", {"Function Control Name", "Functional Controller Email", "CC Manager Email"}, {"Distinct Cost Center.Function Control Name", "Distinct Cost Center.Functional Controller Email", "Distinct Cost Center.CC Manager Email"})
+				in
+				    #"Expanded Distinct Cost Center"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

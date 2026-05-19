@@ -1,0 +1,137 @@
+relationship 1267f33e-54fa-4efb-89ac-90ada201ad57
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Last Refresh'.LastRefresh
+	toColumn: LocalDateTable_39fc557d-ae83-4f3a-82bf-30e59fe051e7.Date
+
+relationship 0de342c6-cae7-4565-83c9-99197be8d920
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'MS365 Health Issues'.startDateTime
+	toColumn: LocalDateTable_796fa238-2ef7-46a7-861c-97a25529b487.Date
+
+relationship 5694419f-1acd-4489-a081-d70fce16f970
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'MS365 Health Issues'.endDateTime
+	toColumn: LocalDateTable_634bf757-c1b6-443e-b36b-c3497448eb0d.Date
+
+relationship b2332b31-fc64-44a6-a18d-c33c81ba9e87
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'MS365 Health Issues'.lastModifiedDateTime
+	toColumn: LocalDateTable_d4354221-b6d7-456a-a2df-1217a1e0ecd4.Date
+
+relationship 037bffd3-1ef8-4f2a-9833-185e16789188
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'MS365 Health Issues'.db_loading_date
+	toColumn: LocalDateTable_bbf11a19-40a5-4b12-a7ed-2c4d5dcb7625.Date
+
+relationship b8f7dd63-2cdd-41a7-b93c-bb6084df510e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'MS365 Messages'.startDateTime
+	toColumn: LocalDateTable_d54cd4ea-499e-400c-9117-8043b679d3ab.Date
+
+relationship 6bfe90d6-cefb-4cae-9c0a-dbdabb0116ed
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'MS365 Messages'.endDateTime
+	toColumn: LocalDateTable_b7c5112a-e450-4b9a-8b92-44c15d12d53e.Date
+
+relationship 1474db22-c3cc-4f95-a2bf-ccb2908b4714
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'MS365 Messages'.lastModifiedDateTime
+	toColumn: LocalDateTable_f9af0e82-f20f-4755-83f9-39fbb9a3b5b1.Date
+
+relationship e3e921f6-8564-4b1a-81b4-1009bd88ddcd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'MS365 Messages'.actionRequiredByDateTime
+	toColumn: LocalDateTable_972d66f3-e8ca-4db7-bd44-9fd7c8157b3f.Date
+
+relationship f03d87d5-1b4c-424c-b62c-0a155a610a88
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'MS365 Messages'.db_loading_date
+	toColumn: LocalDateTable_03887dcc-4cbf-4020-be2c-44b77ad5ebab.Date
+
+relationship 30ceeaa4-0394-4ae2-97f8-4b6d1d8561ce
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'M365 Consumption'.db_loading_date
+	toColumn: LocalDateTable_5e261a48-7fe5-486a-b721-36c9dfc103ba.Date
+
+relationship 3492be52-b0aa-4514-82fd-85485e87ff5a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'M365 SKU Mapping'.db_loading_date
+	toColumn: LocalDateTable_b9b9223d-6fe9-40a9-942d-4ad44ecd6570.Date
+
+relationship 6c1473a6-96d9-1ae3-c5fc-e44de69ffe5e
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'MS365 Health Overview (2)'.'Service to SKU (USE THIS)'
+	toColumn: 'MS365 Health Issues'.service
+
+relationship 4b37115b-7f2f-6058-7637-e282a9e7e87f
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'MS365 Messages'.services
+	toColumn: 'MS365 Health Overview (2)'.'Service to SKU (USE THIS)'
+
+relationship 469b0cba-ec8d-0a79-4251-a80862e6d866
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'MS365 Health Overview (2)'.'Service to SKU (USE THIS)'
+	toColumn: 'MS365 Health Overview'.service
+
+relationship 09f1fb51-ee63-450a-a36b-44e58863d90e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'M365 Pricing'.db_loading_date
+	toColumn: LocalDateTable_45314049-a53d-402e-b924-0847828c51ae.Date
+
+relationship 634ae36e-aedd-495c-8ac5-c22a213a2b54
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'M365 Pricing'.ValidityStartDate
+	toColumn: LocalDateTable_16b5763d-c0ba-4b46-9c18-4454b017f86d.Date
+
+relationship 5b4ad894-0301-4026-bb5f-251e6959f96d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'M365 Pricing'.ValidityEndDate
+	toColumn: LocalDateTable_ae03ae8a-a3d7-4184-8489-bce23ec4c242.Date
+
+relationship 3dbb5d82-2869-4100-bdfb-f200ae7b1711
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'M365 Consumption'.'M365 Pricing.ValidityStartDate'
+	toColumn: LocalDateTable_76fa5e2a-e536-4271-927d-42ae2aa2bb0b.Date
+
+relationship 54de13f9-8cd8-463b-9df9-4e0ca9f4dc0d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'M365 Consumption'.'M365 Pricing.ValidityEndDate'
+	toColumn: LocalDateTable_88098f8a-194e-49f0-9598-e7ec851e77ab.Date
+
+relationship 4403ea1e-5a54-4dfe-bbac-b7a931d02504
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'M365 Consumption'.'Reservation Date'
+	toColumn: LocalDateTable_c9d069af-a22b-4322-b195-0231255b6519.Date
+
+relationship acb48886-2f0d-4c9f-c90a-ee7d2ca7fc37
+	fromColumn: 'M365 License'.TenantId
+	toColumn: M365_tenant.TenantId
+
+relationship 72b33cbe-b3a2-e085-80bd-fa040b441158
+	fromColumn: 'M365 Consumption'.TenantId
+	toColumn: M365_tenant.TenantId
+
+relationship 6f9ff717-8d36-30b3-9ca6-fb207747c0f6
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'M365 Consumption'.SkuId
+	toColumn: 'M365 SKU Mapping'.SkuId
+
+relationship 6b91bf28-1d25-0483-6eb5-aeb49b417b93
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'M365 Consumption'.SkuId
+	toColumn: 'M365 License'.SkuId
+
+relationship 5b7b0b0a-cd8d-6bd2-87e4-cac60cd6c6ac
+	fromColumn: 'M365 License'.UserId
+	toColumn: M365_User.UserId
+
+relationship 3fa72b6d-9467-4e02-456c-3acd8d11efc1
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: GLB_EMPL_HIERARCHY1.Email
+	toColumn: 'M365 License'.Email
+

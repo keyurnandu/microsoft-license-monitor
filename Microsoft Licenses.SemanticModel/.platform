@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Microsoft Licenses"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "34fc8e4c-715b-4013-aef3-798db3dfd5f9"
+  }
+}

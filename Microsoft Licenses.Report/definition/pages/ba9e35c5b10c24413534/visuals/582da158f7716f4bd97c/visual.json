@@ -1,0 +1,590 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "582da158f7716f4bd97c",
+  "position": {
+    "x": 8.64864864864865,
+    "y": 418.84169884169887,
+    "z": 16000,
+    "height": 294.05405405405406,
+    "width": 484.32432432432432,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "M365_tenant"
+                    }
+                  },
+                  "Property": "TenantName"
+                }
+              },
+              "queryRef": "M365_tenant.TenantName",
+              "nativeQueryRef": "Tenant",
+              "displayName": "Tenant"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "M365 SKU Mapping"
+                    }
+                  },
+                  "Property": "ProductName"
+                }
+              },
+              "queryRef": "M365 SKU Mapping.ProductName",
+              "nativeQueryRef": "Product",
+              "displayName": "Product"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "GLB_EMPL_HIERARCHY1"
+                    }
+                  },
+                  "Property": "Name"
+                }
+              },
+              "queryRef": "GLB_EMPL_HIERARCHY1.Name",
+              "nativeQueryRef": "Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "GLB_EMPL_HIERARCHY1"
+                    }
+                  },
+                  "Property": "Email"
+                }
+              },
+              "queryRef": "GLB_EMPL_HIERARCHY1.Email",
+              "nativeQueryRef": "Email"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "GLB_EMPL_HIERARCHY1"
+                    }
+                  },
+                  "Property": "BU"
+                }
+              },
+              "queryRef": "GLB_EMPL_HIERARCHY1.BU",
+              "nativeQueryRef": "BU"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "GLB_EMPL_HIERARCHY1"
+                    }
+                  },
+                  "Property": "Business Title"
+                }
+              },
+              "queryRef": "GLB_EMPL_HIERARCHY1.Business Title",
+              "nativeQueryRef": "Business Title"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "GLB_EMPL_HIERARCHY1"
+                    }
+                  },
+                  "Property": "Manager"
+                }
+              },
+              "queryRef": "GLB_EMPL_HIERARCHY1.Manager",
+              "nativeQueryRef": "Manager"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "GLB_EMPL_HIERARCHY1"
+                    }
+                  },
+                  "Property": "CC Manager"
+                }
+              },
+              "queryRef": "GLB_EMPL_HIERARCHY1.CC Manager",
+              "nativeQueryRef": "CC Manager"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "GLB_EMPL_HIERARCHY1"
+                    }
+                  },
+                  "Property": "CC Manager Email"
+                }
+              },
+              "queryRef": "GLB_EMPL_HIERARCHY1.CC Manager Email",
+              "nativeQueryRef": "CC Manager Email"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "GLB_EMPL_HIERARCHY1"
+                    }
+                  },
+                  "Property": "Field Conctrol Name"
+                }
+              },
+              "queryRef": "GLB_EMPL_HIERARCHY1.Field Conctrol Name",
+              "nativeQueryRef": "Field Controller",
+              "displayName": "Field Controller"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "GLB_EMPL_HIERARCHY1"
+                    }
+                  },
+                  "Property": "Field Controller Email"
+                }
+              },
+              "queryRef": "GLB_EMPL_HIERARCHY1.Field Controller Email",
+              "nativeQueryRef": "Field Controller Email"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "GLB_EMPL_HIERARCHY1"
+                    }
+                  },
+                  "Property": "Function Control Name"
+                }
+              },
+              "queryRef": "GLB_EMPL_HIERARCHY1.Function Control Name",
+              "nativeQueryRef": "Function Controller",
+              "displayName": "Function Controller"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "GLB_EMPL_HIERARCHY1"
+                    }
+                  },
+                  "Property": "Functional Controller Email"
+                }
+              },
+              "queryRef": "GLB_EMPL_HIERARCHY1.Functional Controller Email",
+              "nativeQueryRef": "Functional Controller Email"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "GLB_EMPL_HIERARCHY1"
+                    }
+                  },
+                  "Property": "Org Unit Name"
+                }
+              },
+              "queryRef": "GLB_EMPL_HIERARCHY1.Org Unit Name",
+              "nativeQueryRef": "Org Unit Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "GLB_EMPL_HIERARCHY1"
+                    }
+                  },
+                  "Property": "VP"
+                }
+              },
+              "queryRef": "GLB_EMPL_HIERARCHY1.VP",
+              "nativeQueryRef": "VP"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "GLB_EMPL_HIERARCHY1"
+                    }
+                  },
+                  "Property": "VP Email"
+                }
+              },
+              "queryRef": "GLB_EMPL_HIERARCHY1.VP Email",
+              "nativeQueryRef": "VP Email"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "GLB_EMPL_HIERARCHY1"
+                    }
+                  },
+                  "Property": "SVP NAME"
+                }
+              },
+              "queryRef": "GLB_EMPL_HIERARCHY1.SVP NAME",
+              "nativeQueryRef": "SVP NAME"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "GLB_EMPL_HIERARCHY1"
+                    }
+                  },
+                  "Property": "SVP Email (USE THIS)"
+                }
+              },
+              "queryRef": "GLB_EMPL_HIERARCHY1.SVP Email (USE THIS)",
+              "nativeQueryRef": "SVP Email",
+              "displayName": "SVP Email"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "85.42193113979009D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "total": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LocalDateTable_f0c026b2-0db0-41a3-9747-f29e9b94ec0d"
+                        }
+                      },
+                      "Property": "Month"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "121.92466129131378D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "GLB_EMPL_HIERARCHY1.Org Unit Name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "68.64227642276423D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "GLB_EMPL_HIERARCHY1.BU"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "134.78048780487805D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "GLB_EMPL_HIERARCHY1.Business Title"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "105.2520325203252D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "GLB_EMPL_HIERARCHY1.Manager"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "101.17073170731707D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "GLB_EMPL_HIERARCHY1.CC Manager"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "119.78048780487805D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "GLB_EMPL_HIERARCHY1.Field Conctrol Name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "119.7528904867116D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "M365 SKU Mapping.ProductName"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "110.23166023166023D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "GLB_EMPL_HIERARCHY1.Email"
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(Zylo_ApplicationUsersData.email)"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "7D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.3
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Workday Users'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "heading": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Normal'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

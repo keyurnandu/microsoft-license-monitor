@@ -1,0 +1,48 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Last Refresh","M365 SKU Mapping","M365 Pricing","M365 Consumption","MS365 Health Overview","MS365 Health Issues","MS365 Messages","MS365 Health Overview (2)","M365 License","M365_User","M365_tenant","GLB_EMPL_HIERARCHY1","SVP & VP","VP & Above","Distinct Cost Center"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["TMDLView_Desktop","DevMode"]
+
+ref table DateTableTemplate_eece6301-3525-475c-b7c0-a0879c95989f
+ref table 'Last Refresh'
+ref table LocalDateTable_39fc557d-ae83-4f3a-82bf-30e59fe051e7
+ref table 'M365 SKU Mapping'
+ref table 'M365 Consumption'
+ref table 'MS365 Health Overview'
+ref table 'MS365 Health Issues'
+ref table LocalDateTable_796fa238-2ef7-46a7-861c-97a25529b487
+ref table LocalDateTable_634bf757-c1b6-443e-b36b-c3497448eb0d
+ref table LocalDateTable_d4354221-b6d7-456a-a2df-1217a1e0ecd4
+ref table LocalDateTable_bbf11a19-40a5-4b12-a7ed-2c4d5dcb7625
+ref table 'MS365 Messages'
+ref table LocalDateTable_d54cd4ea-499e-400c-9117-8043b679d3ab
+ref table LocalDateTable_b7c5112a-e450-4b9a-8b92-44c15d12d53e
+ref table LocalDateTable_f9af0e82-f20f-4755-83f9-39fbb9a3b5b1
+ref table LocalDateTable_972d66f3-e8ca-4db7-bd44-9fd7c8157b3f
+ref table LocalDateTable_03887dcc-4cbf-4020-be2c-44b77ad5ebab
+ref table LocalDateTable_5e261a48-7fe5-486a-b721-36c9dfc103ba
+ref table LocalDateTable_b9b9223d-6fe9-40a9-942d-4ad44ecd6570
+ref table 'MS365 Health Overview (2)'
+ref table 'M365 Pricing'
+ref table LocalDateTable_45314049-a53d-402e-b924-0847828c51ae
+ref table LocalDateTable_16b5763d-c0ba-4b46-9c18-4454b017f86d
+ref table LocalDateTable_ae03ae8a-a3d7-4184-8489-bce23ec4c242
+ref table LocalDateTable_76fa5e2a-e536-4271-927d-42ae2aa2bb0b
+ref table LocalDateTable_88098f8a-194e-49f0-9598-e7ec851e77ab
+ref table LocalDateTable_c9d069af-a22b-4322-b195-0231255b6519
+ref table 'M365 License'
+ref table M365_User
+ref table M365_tenant
+ref table GLB_EMPL_HIERARCHY1
+
+ref cultureInfo en-US
+

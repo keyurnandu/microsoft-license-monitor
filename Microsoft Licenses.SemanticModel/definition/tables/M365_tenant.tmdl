@@ -1,0 +1,28 @@
+table M365_tenant
+	lineageTag: 28eba7a4-f7d1-4074-8327-adf4b3626233
+
+	column TenantId
+		dataType: string
+		lineageTag: 7f96443a-61e3-410d-bd77-d60253a9c49a
+		summarizeBy: none
+		sourceColumn: TenantId
+
+		annotation SummarizationSetBy = Automatic
+
+	column TenantName
+		dataType: string
+		lineageTag: 54085ff9-6a32-4487-bfd3-519be06d7f6f
+		summarizeBy: none
+		sourceColumn: TenantName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition M365_tenant = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("<YOUR_SQL_SERVER>,<PORT>", "<YOUR_DATABASE>"),
+				    dbo_M365_tenant = Source{[Schema="dbo",Item="M365_tenant"]}[Data]
+				in
+				    dbo_M365_tenant
+

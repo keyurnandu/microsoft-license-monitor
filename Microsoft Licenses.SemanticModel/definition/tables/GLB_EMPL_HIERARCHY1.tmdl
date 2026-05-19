@@ -1,0 +1,1208 @@
+table GLB_EMPL_HIERARCHY1
+	lineageTag: f67169de-8dec-460a-b561-646ae8d22d7d
+
+	column LDAP
+		dataType: string
+		lineageTag: b729adcd-4bc9-449e-99e8-5d5b31db25de
+		summarizeBy: none
+		sourceColumn: LDAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: d424c4fb-f8c3-4b7c-b996-9d08bf05f9be
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: eecec679-5098-4443-8739-ab1f4ab06827
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Title'
+		dataType: string
+		lineageTag: ea7a252f-9fb9-4a2b-a135-e3cce42b8a55
+		summarizeBy: none
+		sourceColumn: Business Title
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Work Country'
+		dataType: string
+		lineageTag: fb7d33bd-e7cf-4296-a5e7-f23807936f48
+		summarizeBy: none
+		sourceColumn: Work Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Work City'
+		dataType: string
+		lineageTag: 76edb238-0426-422b-aafa-4b15badb66b6
+		summarizeBy: none
+		sourceColumn: Work City
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Job Family Group'
+		dataType: string
+		lineageTag: f58191f5-847f-4358-9726-ce916cace627
+		summarizeBy: none
+		sourceColumn: Job Family Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Org Unit'
+		dataType: string
+		lineageTag: 39520516-8de9-4412-83d2-36b98b6d0c2a
+		summarizeBy: none
+		sourceColumn: Org Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Org Unit Name'
+		dataType: string
+		lineageTag: d94e7b69-c4c2-4bdb-be37-09d56f5658a9
+		summarizeBy: none
+		sourceColumn: Org Unit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column BU
+		dataType: string
+		lineageTag: 3df96ac4-d238-490c-82d3-2615edb40412
+		summarizeBy: none
+		sourceColumn: BU
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Center'
+		dataType: string
+		lineageTag: 37b2e8e9-3341-4fcf-892e-71cd39fe8c17
+		summarizeBy: none
+		sourceColumn: Cost Center
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CC NAME'
+		dataType: string
+		lineageTag: 025b06cd-1c56-457a-b614-b7518a2842f7
+		summarizeBy: none
+		sourceColumn: CC NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CC Manager'
+		dataType: string
+		lineageTag: 77f484fb-1d8e-4ca6-80bf-f98e6f1f2f2a
+		summarizeBy: none
+		sourceColumn: CC Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CC Manager ID'
+		dataType: string
+		lineageTag: 9848e67b-a59f-4ca0-889d-716a0f70d649
+		summarizeBy: none
+		sourceColumn: CC Manager ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EMPLOYEE_STATUS
+		dataType: string
+		lineageTag: 4c88e2ba-93b5-4bb3-a726-0ce36f55dc9d
+		summarizeBy: none
+		sourceColumn: EMPLOYEE_STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column Manager
+		dataType: string
+		lineageTag: ef4c52f6-176b-4fe6-9d31-b17c3d9e93a5
+		summarizeBy: none
+		sourceColumn: Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Manager''s Hierarchy'
+		dataType: string
+		lineageTag: 8455dacb-5cf9-4577-8c23-8b26fcbe5e27
+		summarizeBy: none
+		sourceColumn: Manager's Hierarchy
+
+		annotation SummarizationSetBy = Automatic
+
+	column VP
+		dataType: string
+		lineageTag: ac182118-aba6-46a6-b86c-ec2ce721ac39
+		summarizeBy: none
+		sourceColumn: VP
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'VP Email'
+		dataType: string
+		lineageTag: cd60e03a-8a99-4c97-ab3a-aa616ffd990b
+		summarizeBy: none
+		sourceColumn: VP Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SVP EMAIL'
+		dataType: string
+		lineageTag: 1159a279-fbd5-497d-8b14-3a844c92a21e
+		summarizeBy: none
+		sourceColumn: SVP EMAIL
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETEAM
+		dataType: string
+		lineageTag: 0d511ee3-464b-4157-8d23-bd5e81a6b978
+		summarizeBy: none
+		sourceColumn: ETEAM
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETEAM_ID
+		dataType: string
+		lineageTag: caae8321-cf6e-4800-b441-d32c8f966ede
+		summarizeBy: none
+		sourceColumn: ETEAM_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FIELD CONTROLLER'
+		dataType: string
+		lineageTag: d3657719-6edb-4df0-bc21-1bacc0352dff
+		summarizeBy: none
+		sourceColumn: FIELD CONTROLLER
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FIELD CONTROLLER ID'
+		dataType: string
+		lineageTag: b5c26f21-5d30-4538-97d0-07e9a83bc185
+		summarizeBy: none
+		sourceColumn: FIELD CONTROLLER ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FUNCTIONAL CONTROLLER'
+		dataType: string
+		lineageTag: fd51db6b-21cc-4650-9f26-50cfd978d605
+		summarizeBy: none
+		sourceColumn: FUNCTIONAL CONTROLLER
+
+		annotation SummarizationSetBy = Automatic
+
+	column FUNCTIONAL_CONTROLLER_ID
+		dataType: string
+		lineageTag: 2d44978f-888d-4611-bab4-b3c543c87a6f
+		summarizeBy: none
+		sourceColumn: FUNCTIONAL_CONTROLLER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column L1_NAME
+		dataType: string
+		lineageTag: f5104748-4162-485d-ab6b-2996e9902dac
+		summarizeBy: none
+		sourceColumn: L1_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column L1_LDAP
+		dataType: string
+		lineageTag: 9c3ac151-1217-4797-acbd-3df90c45aa66
+		summarizeBy: none
+		sourceColumn: L1_LDAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column L1_TITLE
+		dataType: string
+		lineageTag: 400583a2-046a-4ab5-8581-448be354c2a4
+		summarizeBy: none
+		sourceColumn: L1_TITLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column L1_DEPARTMENT
+		dataType: string
+		lineageTag: 2ec5170f-3725-4a91-9e8b-042b69367a16
+		summarizeBy: none
+		sourceColumn: L1_DEPARTMENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column L1_COST_CTR
+		dataType: string
+		lineageTag: f779e401-6aae-44b6-9f67-1b1caef747c0
+		summarizeBy: none
+		sourceColumn: L1_COST_CTR
+
+		annotation SummarizationSetBy = Automatic
+
+	column L2_NAME
+		dataType: string
+		lineageTag: e44cd704-9e34-4b86-99d5-d24a2e93b7a6
+		summarizeBy: none
+		sourceColumn: L2_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column L2_LDAP
+		dataType: string
+		lineageTag: d123aaaa-4787-4d3a-b4be-119a099c417c
+		summarizeBy: none
+		sourceColumn: L2_LDAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column L2_TITLE
+		dataType: string
+		lineageTag: 885e64b4-9d9d-4a67-98c3-5c79b225b6ff
+		summarizeBy: none
+		sourceColumn: L2_TITLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column L2_DEPARTMENT
+		dataType: string
+		lineageTag: 3622b34f-325e-4104-b62c-4ade4aa91ca8
+		summarizeBy: none
+		sourceColumn: L2_DEPARTMENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column L2_COST_CTR
+		dataType: string
+		lineageTag: 56ad6d08-4290-42f1-bc9b-0248e54c617a
+		summarizeBy: none
+		sourceColumn: L2_COST_CTR
+
+		annotation SummarizationSetBy = Automatic
+
+	column L3_NAME
+		dataType: string
+		lineageTag: 53983e9a-dfd9-4a5b-9c3f-447ce6cbfec7
+		summarizeBy: none
+		sourceColumn: L3_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column L3_LDAP
+		dataType: string
+		lineageTag: 29e0fd28-599b-455c-bca9-c44d736e476e
+		summarizeBy: none
+		sourceColumn: L3_LDAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column L3_TITLE
+		dataType: string
+		lineageTag: f6d58b7c-b00a-4025-adfd-e6ed1f0c81ab
+		summarizeBy: none
+		sourceColumn: L3_TITLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column L3_DEPARTMENT
+		dataType: string
+		lineageTag: 9070d5d3-ca9c-40ac-b228-f092edc970cc
+		summarizeBy: none
+		sourceColumn: L3_DEPARTMENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column L3_COST_CTR
+		dataType: string
+		lineageTag: a1762f1c-24cf-409c-8482-48dfa68d7688
+		summarizeBy: none
+		sourceColumn: L3_COST_CTR
+
+		annotation SummarizationSetBy = Automatic
+
+	column L4_NAME
+		dataType: string
+		lineageTag: 53423528-426e-40c8-9619-566e6deb79e0
+		summarizeBy: none
+		sourceColumn: L4_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column L4_LDAP
+		dataType: string
+		lineageTag: d3e60b16-9eff-478e-905f-fe4687455668
+		summarizeBy: none
+		sourceColumn: L4_LDAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column L4_TITLE
+		dataType: string
+		lineageTag: 04b60408-9332-47be-b05e-d231a775c41c
+		summarizeBy: none
+		sourceColumn: L4_TITLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column L4_DEPARTMENT
+		dataType: string
+		lineageTag: 87625234-a5c1-4f59-8b6d-e81b891641a4
+		summarizeBy: none
+		sourceColumn: L4_DEPARTMENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column L4_COST_CTR
+		dataType: string
+		lineageTag: 5287c3b0-c848-49a4-abc0-6ed9b72aadbd
+		summarizeBy: none
+		sourceColumn: L4_COST_CTR
+
+		annotation SummarizationSetBy = Automatic
+
+	column L5_NAME
+		dataType: string
+		lineageTag: 3fe0004c-bf9c-477b-b4cd-bdd96910e6ed
+		summarizeBy: none
+		sourceColumn: L5_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column L5_LDAP
+		dataType: string
+		lineageTag: 3cc5105c-9b88-418a-8e62-db29bb0a2499
+		summarizeBy: none
+		sourceColumn: L5_LDAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column L5_TITLE
+		dataType: string
+		lineageTag: 5599779d-b53b-413d-a38e-dd1aa3edd98d
+		summarizeBy: none
+		sourceColumn: L5_TITLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column L5_DEPARTMENT
+		dataType: string
+		lineageTag: 4c035b9f-7e29-4539-a12d-5c70d4551b24
+		summarizeBy: none
+		sourceColumn: L5_DEPARTMENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column L5_COST_CTR
+		dataType: string
+		lineageTag: e6b9adc2-6adb-420d-8fd7-de5d70fe3bc5
+		summarizeBy: none
+		sourceColumn: L5_COST_CTR
+
+		annotation SummarizationSetBy = Automatic
+
+	column L6_NAME
+		dataType: string
+		lineageTag: 025a6061-fdec-4d12-9134-98ec1c871aa1
+		summarizeBy: none
+		sourceColumn: L6_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column L6_LDAP
+		dataType: string
+		lineageTag: 9039124f-3e86-4a64-86ba-e89373e34cea
+		summarizeBy: none
+		sourceColumn: L6_LDAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column L6_TITLE
+		dataType: string
+		lineageTag: 19b4be8d-bbea-47fa-946e-7158b6a85be4
+		summarizeBy: none
+		sourceColumn: L6_TITLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column L6_DEPARTMENT
+		dataType: string
+		lineageTag: a2405db5-b79d-4973-812b-0b75a07735a7
+		summarizeBy: none
+		sourceColumn: L6_DEPARTMENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column L6_COST_CTR
+		dataType: string
+		lineageTag: b5112f72-cb32-4768-a728-24ebc143dc4e
+		summarizeBy: none
+		sourceColumn: L6_COST_CTR
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_FLAG
+		dataType: string
+		lineageTag: 92bfd9dc-dcd8-407a-90ab-5a292954edde
+		summarizeBy: none
+		sourceColumn: DATA_FLAG
+
+		annotation SummarizationSetBy = Automatic
+
+	column WORKER_STATUS
+		dataType: string
+		lineageTag: d5db5df8-9032-44d1-b916-768e8aa7e7dc
+		summarizeBy: none
+		sourceColumn: WORKER_STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column WORKER_TYPE
+		dataType: string
+		lineageTag: 8ddaf120-4351-41b0-9bee-57947726c1ef
+		summarizeBy: none
+		sourceColumn: WORKER_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPANY_CODE
+		dataType: string
+		lineageTag: f6cd29d9-c9b2-43f4-aae5-190077028d5c
+		summarizeBy: none
+		sourceColumn: COMPANY_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column EMPLOYEE_STATUS2
+		dataType: string
+		lineageTag: 20a76398-2fdf-420b-86b1-27892a895d75
+		summarizeBy: none
+		sourceColumn: EMPLOYEE_STATUS2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Center Description'
+		dataType: string
+		lineageTag: 8fa2210f-66a8-4449-94af-ca9d62c29e14
+		summarizeBy: none
+		sourceColumn: Cost Center Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Company Code'
+		dataType: string
+		lineageTag: ece64671-51f1-47a8-ad61-8772eb060a5a
+		summarizeBy: none
+		sourceColumn: Company Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Person Responsible'
+		dataType: string
+		lineageTag: 52bf720c-6f42-41df-bbb2-cef616456fdc
+		summarizeBy: none
+		sourceColumn: Person Responsible
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hierarchy Area'
+		dataType: string
+		lineageTag: f674b635-59ca-42e6-82f9-dc45a372345d
+		summarizeBy: none
+		sourceColumn: Hierarchy Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column Currency
+		dataType: string
+		lineageTag: c12740f3-c068-4310-9263-7b02af04b2cc
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Market Area'
+		dataType: string
+		lineageTag: 6289ecc4-c00f-42a5-96f4-4f53f3f4cd0d
+		summarizeBy: none
+		sourceColumn: Market Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 2a782757-1ecc-478a-a70f-34a1c92e1e60
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Region Desc'
+		dataType: string
+		lineageTag: 86d6e7bc-b583-4fb9-a9db-d2c85ad9f4b2
+		summarizeBy: none
+		sourceColumn: Region Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Manager Number'
+		dataType: string
+		lineageTag: e74136d3-fbac-49f4-9a1a-77467844a396
+		summarizeBy: none
+		sourceColumn: Manager Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CC Manager LDAP'
+		dataType: string
+		lineageTag: 86ece6b6-0f4a-4ece-9850-20b7c709acf5
+		summarizeBy: none
+		sourceColumn: CC Manager LDAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Manager First Name'
+		dataType: string
+		lineageTag: f6314065-c66f-4cf8-9146-dbe4dedee2da
+		summarizeBy: none
+		sourceColumn: Manager First Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reporting Area'
+		dataType: string
+		lineageTag: 8f89b514-9aa5-4a25-b3d4-1496b0d7bbd6
+		summarizeBy: none
+		sourceColumn: Reporting Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reporting Area Desc'
+		dataType: string
+		lineageTag: 59d19dfd-4958-4781-9232-a6d5185297c1
+		summarizeBy: none
+		sourceColumn: Reporting Area Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sub Activity'
+		dataType: string
+		lineageTag: adfa3902-c93a-486a-a30b-dcb8f48d398f
+		summarizeBy: none
+		sourceColumn: Sub Activity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sub Activity Desc'
+		dataType: string
+		lineageTag: b28d2a5b-780e-4f00-a00c-5580415f0ba6
+		summarizeBy: none
+		sourceColumn: Sub Activity Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Activity
+		dataType: string
+		lineageTag: 1c9bab80-608a-4672-862f-1e12526c5e0d
+		summarizeBy: none
+		sourceColumn: Activity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Activity Desc'
+		dataType: string
+		lineageTag: 9993975e-b568-4fef-ad21-d64b5aea317e
+		summarizeBy: none
+		sourceColumn: Activity Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Functional Area'
+		dataType: string
+		lineageTag: d8b45e05-3411-46b2-b3c3-2b88adea342f
+		summarizeBy: none
+		sourceColumn: Functional Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Functional Area Desc'
+		dataType: string
+		lineageTag: 46fd863b-2169-4163-bcbb-6fe9eb65333a
+		summarizeBy: none
+		sourceColumn: Functional Area Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Field Control LDAP'
+		dataType: string
+		lineageTag: 21238d2a-0864-457f-b5f5-4e772072fe3d
+		summarizeBy: none
+		sourceColumn: Field Control LDAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Field Conctrol Name'
+		dataType: string
+		lineageTag: 6471f06c-cc5a-4e86-9250-45d975c82103
+		summarizeBy: none
+		sourceColumn: Field Conctrol Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Function Control LDAP'
+		dataType: string
+		lineageTag: e080f095-0b55-43c9-ad7c-d5d1da624da3
+		summarizeBy: none
+		sourceColumn: Function Control LDAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Function Control Name'
+		dataType: string
+		lineageTag: 402a4b65-1ba3-4f60-bc87-6baeaa56abae
+		summarizeBy: none
+		sourceColumn: Function Control Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FPA Org 1'
+		dataType: string
+		lineageTag: 4b1eb6b9-e772-4a22-93de-baec3b5c09b7
+		summarizeBy: none
+		sourceColumn: FPA Org 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FPA Org 1 Desc'
+		dataType: string
+		lineageTag: dba5754d-45d5-4f64-838f-e2a531000344
+		summarizeBy: none
+		sourceColumn: FPA Org 1 Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FPA Org 2'
+		dataType: string
+		lineageTag: 60d6a97d-2b63-4c49-99a1-cb1b285589b4
+		summarizeBy: none
+		sourceColumn: FPA Org 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FPA Org 2 Desc'
+		dataType: string
+		lineageTag: 8038bb68-567c-4c80-816d-7d105e54458f
+		summarizeBy: none
+		sourceColumn: FPA Org 2 Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fax Number'
+		dataType: string
+		lineageTag: cccd7c12-6136-4146-b0dd-98ff429919a6
+		summarizeBy: none
+		sourceColumn: Fax Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Telex Number'
+		dataType: string
+		lineageTag: 6660ab2b-5770-4cbf-8d90-452e3dda1929
+		summarizeBy: none
+		sourceColumn: Telex Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Major Product Group Hierarchy'
+		dataType: string
+		lineageTag: 797ede09-8afc-4044-b01c-d90e415cb712
+		summarizeBy: none
+		sourceColumn: Major Product Group Hierarchy
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Major Product Group Hierarchy Desc'
+		dataType: string
+		lineageTag: 11c0ec98-19e7-42af-ae59-6069b571a7a7
+		summarizeBy: none
+		sourceColumn: Major Product Group Hierarchy Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Internal Segment'
+		dataType: string
+		lineageTag: 4ca1edf2-87de-4841-a5f4-26183b0acf54
+		summarizeBy: none
+		sourceColumn: Internal Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Internal Segment Desc'
+		dataType: string
+		lineageTag: f08a62c6-e8d3-49b3-9508-fb61421222a4
+		summarizeBy: none
+		sourceColumn: Internal Segment Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exec Org 1'
+		dataType: string
+		lineageTag: 457fff67-cefd-4547-9963-c564f571c2ef
+		summarizeBy: none
+		sourceColumn: Exec Org 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exec Org 1 Desc'
+		dataType: string
+		lineageTag: 3caaff2e-288a-41e3-a582-70cb5d97ab56
+		summarizeBy: none
+		sourceColumn: Exec Org 1 Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exec Org 2'
+		dataType: string
+		lineageTag: 4f9ced31-29a4-42dc-bbb8-ad5aded95eb2
+		summarizeBy: none
+		sourceColumn: Exec Org 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exec Org 2 Desc'
+		dataType: string
+		lineageTag: 6f37cabb-bdc8-448a-895c-17813995d1b8
+		summarizeBy: none
+		sourceColumn: Exec Org 2 Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Area'
+		dataType: string
+		lineageTag: 866bafd4-14d8-4306-ace4-e49dc581be7b
+		summarizeBy: none
+		sourceColumn: Business Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Area Desc'
+		dataType: string
+		lineageTag: 52bd75ff-491d-4c51-a705-b30af1fee384
+		summarizeBy: none
+		sourceColumn: Business Area Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 3827f016-ce45-4edb-86f4-fda035af7b72
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Repporting BU'
+		dataType: string
+		lineageTag: 74c81c97-adc1-48cd-923e-2bb90f33bb45
+		summarizeBy: none
+		sourceColumn: External Repporting BU
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Repporting BU Desc'
+		dataType: string
+		lineageTag: 35489328-7107-4b63-a0ba-37af449b47c3
+		summarizeBy: none
+		sourceColumn: External Repporting BU Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Enterprise BU'
+		dataType: string
+		lineageTag: 7a719069-5011-4fe7-aca1-f5bda39dd335
+		summarizeBy: none
+		sourceColumn: Enterprise BU
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Enterprise BU Desc'
+		dataType: string
+		lineageTag: e6854a51-4ef7-4f75-b6f5-d9584da7920e
+		summarizeBy: none
+		sourceColumn: Enterprise BU Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country ID'
+		dataType: string
+		lineageTag: a82f7b26-168c-45e0-b5c6-9f5ccd50b6ec
+		summarizeBy: none
+		sourceColumn: Country ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country Name'
+		dataType: string
+		lineageTag: 865b3f78-f570-4e0b-9f2b-5de159364258
+		summarizeBy: none
+		sourceColumn: Country Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mangement Level 1 Name'
+		dataType: string
+		lineageTag: dcb4cc19-33b0-4dd0-893a-d0af24dd8a02
+		summarizeBy: none
+		sourceColumn: Mangement Level 1 Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mangement Level 2 Name'
+		dataType: string
+		lineageTag: 9a4cc38b-3cc3-4520-856b-34b215304a0b
+		summarizeBy: none
+		sourceColumn: Mangement Level 2 Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Profit Center Text'
+		dataType: string
+		lineageTag: f9f4a70f-60f2-4d08-b384-1570c0a96a94
+		summarizeBy: none
+		sourceColumn: Profit Center Text
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Profit Center'
+		dataType: string
+		lineageTag: af5a4334-5fd5-492c-9533-773bfd173080
+		summarizeBy: none
+		sourceColumn: Profit Center
+
+		annotation SummarizationSetBy = Automatic
+
+	column PMBU
+		dataType: string
+		lineageTag: ffae9363-18a5-4570-8dc0-1b178ac5bb27
+		summarizeBy: none
+		sourceColumn: PMBU
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PMBU Desc'
+		dataType: string
+		lineageTag: 794867df-fd9a-410b-9079-02e05e24fe3a
+		summarizeBy: none
+		sourceColumn: PMBU Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Geo
+		dataType: string
+		lineageTag: c62cb263-3f48-4901-b03b-1862f3acc57e
+		summarizeBy: none
+		sourceColumn: Geo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Geo Desc'
+		dataType: string
+		lineageTag: 8256b491-575d-4bd6-a321-08ccfce76019
+		summarizeBy: none
+		sourceColumn: Geo Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Center Trimmed'
+		dataType: string
+		lineageTag: aef5275d-8769-4d6a-9dd5-9bde2201fe33
+		summarizeBy: none
+		sourceColumn: Cost Center Trimmed
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Market Area Desc'
+		dataType: string
+		lineageTag: b8b7df4f-b1c9-460e-b21c-c18427dcc266
+		summarizeBy: none
+		sourceColumn: Market Area Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Center Category'
+		dataType: string
+		lineageTag: d026344f-2fb5-4909-a4df-03e6f32e139d
+		summarizeBy: none
+		sourceColumn: Cost Center Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Center Category Text'
+		dataType: string
+		lineageTag: e767f457-3f00-4c55-be5b-2e2d30de78af
+		summarizeBy: none
+		sourceColumn: Cost Center Category Text
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Center Managers Hierarchy'
+		dataType: string
+		lineageTag: ea413461-d62a-460c-a8bb-0c717de258c2
+		summarizeBy: none
+		sourceColumn: Cost Center Managers Hierarchy
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STDHIER Area'
+		dataType: string
+		lineageTag: 4a955eb8-d865-44a0-ac84-d3db09f1d8f1
+		summarizeBy: none
+		sourceColumn: STDHIER Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STDHIER Area Name'
+		dataType: string
+		lineageTag: f0369087-3972-4224-b0ce-3ee1199989a4
+		summarizeBy: none
+		sourceColumn: STDHIER Area Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Center Hier Level 1'
+		dataType: string
+		lineageTag: eca4cb48-c82e-4bf5-8a33-f035ea925d1e
+		summarizeBy: none
+		sourceColumn: Cost Center Hier Level 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Center Hier Level 2'
+		dataType: string
+		lineageTag: 29ae02ec-0e3f-420a-8636-2c6fb0d15470
+		summarizeBy: none
+		sourceColumn: Cost Center Hier Level 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Center Hier Level 3'
+		dataType: string
+		lineageTag: 97860e03-6b9b-4bb2-85a0-bb6cd15e7b4a
+		summarizeBy: none
+		sourceColumn: Cost Center Hier Level 3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Center Hier Level 4'
+		dataType: string
+		lineageTag: 1cddc694-ea0e-40f1-bf5c-1b1f8feef756
+		summarizeBy: none
+		sourceColumn: Cost Center Hier Level 4
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Center Hier Level 5'
+		dataType: string
+		lineageTag: 59e5ea8f-44f8-44b1-9ce2-f0143d785c3b
+		summarizeBy: none
+		sourceColumn: Cost Center Hier Level 5
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Center Hier Level 6'
+		dataType: string
+		lineageTag: 587b8ea2-bd94-41d7-aac6-e80f3ed567d1
+		summarizeBy: none
+		sourceColumn: Cost Center Hier Level 6
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Center Hier Level 7'
+		dataType: string
+		lineageTag: adaaf03f-2935-4513-b4d4-5c89d419df83
+		summarizeBy: none
+		sourceColumn: Cost Center Hier Level 7
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Center Hier Level 1 Name'
+		dataType: string
+		lineageTag: 63884b3c-4587-4bc7-a6eb-4c66cc049d81
+		summarizeBy: none
+		sourceColumn: Cost Center Hier Level 1 Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Center Hier Level 2 Name'
+		dataType: string
+		lineageTag: 9973514b-557a-4b0d-932c-217972750540
+		summarizeBy: none
+		sourceColumn: Cost Center Hier Level 2 Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Center Hier Level 3 Name'
+		dataType: string
+		lineageTag: eea04c0b-649f-4bbb-a1b2-b2b8905f0ec1
+		summarizeBy: none
+		sourceColumn: Cost Center Hier Level 3 Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Center Hier Level 4 Name'
+		dataType: string
+		lineageTag: f34eb5a6-8d49-447f-8d91-d15533118c7c
+		summarizeBy: none
+		sourceColumn: Cost Center Hier Level 4 Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Center Hier Level 5 Name'
+		dataType: string
+		lineageTag: fff28d9c-cf46-4cdc-90a9-f8502270a1c1
+		summarizeBy: none
+		sourceColumn: Cost Center Hier Level 5 Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Center Hier Level 6 Name'
+		dataType: string
+		lineageTag: 27207cbe-1943-411f-8e27-ddddc6fbc982
+		summarizeBy: none
+		sourceColumn: Cost Center Hier Level 6 Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Center Hier Level 7 Name'
+		dataType: string
+		lineageTag: 296b09d1-d0fa-4f93-a049-40b64aeba3f2
+		summarizeBy: none
+		sourceColumn: Cost Center Hier Level 7 Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPEX/COGS
+		dataType: string
+		lineageTag: 4cc09656-fd1c-4dfc-8e4d-78c85636f2cb
+		summarizeBy: none
+		sourceColumn: OPEX/COGS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Field Controller Email'
+		dataType: string
+		lineageTag: 21a22c74-90b0-4122-912e-8c41c8a408bc
+		summarizeBy: none
+		sourceColumn: Field Controller Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Functional Controller Email'
+		dataType: string
+		lineageTag: cf996991-9c4e-4756-8596-b3c8a13cc073
+		summarizeBy: none
+		sourceColumn: Functional Controller Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CC Manager Email'
+		dataType: string
+		lineageTag: 09861e7c-087f-4b22-a77b-8f6cc4db6ce2
+		summarizeBy: none
+		sourceColumn: CC Manager Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SVP Email (USE THIS)'
+		dataType: string
+		lineageTag: 6c8c658e-112b-4b2a-a4da-cc75189f72ff
+		summarizeBy: none
+		sourceColumn: SVP Email (USE THIS)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'VP & ABOVE.1'
+		dataType: string
+		lineageTag: 3bbe5fe5-b0de-4f3a-be48-196c2df9a137
+		summarizeBy: none
+		sourceColumn: VP & ABOVE.1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SVP LDAP'
+		dataType: string
+		lineageTag: 79561659-c672-487c-8f1e-ce94e6462a68
+		summarizeBy: none
+		sourceColumn: SVP LDAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SVP NAME'
+		dataType: string
+		lineageTag: 484c4d40-c0cf-4fab-a55b-b2fbc14bd3b8
+		summarizeBy: none
+		sourceColumn: SVP NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Manager''s Email'
+		dataType: string
+		lineageTag: 93bc25cf-0add-40b8-8445-2d2c5272ed62
+		summarizeBy: none
+		sourceColumn: Manager's Email
+
+		annotation SummarizationSetBy = Automatic
+
+	partition GLB_EMPL_HIERARCHY1 = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("<YOUR_HR_SQL_SERVER>,<PORT>", "<YOUR_HR_DATABASE>", [Query="select distinct T1.[LDAP]#(lf)    , T1.[NAME]#(lf)    , T1.[EMAIL]#(lf)    , T2.[BUSINESS_TITLE]#(lf)    , T1.[WORK_COUNTRY]#(lf)    , T2.[WORK CITY]#(lf)    , T1.[JOB_FAMILY_GROUP]#(lf)    , T2.[ORG UNIT]#(lf)    , T2.[ORG UNIT NAME]#(lf)    , T2.[BUSINESS UNIT]#(lf)    --, T2.[COST CTR]#(lf)    , CAST(T3.[Cost Center] AS int) as 'Cost Center'#(lf)    , T2.[CC NAME]#(lf)    , T2.[CC MANAGER]#(lf)    , T2.[CC_MANAGER_ID]#(lf)    , T1.[EMPLOYEE_STATUS] #(lf)    , T2.[MANAGER]#(lf)    , T2.[MANAGER'S HIERARCHY]#(lf)    , T2.[VP]#(lf)    , T2.[VP EMAIL]#(lf)    , T2.[SVP EMAIL]#(lf)    , T2.[ETEAM]#(lf)    , T2.[ETEAM_ID]#(lf)    , T2.[FIELD CONTROLLER]#(lf)    , T2.[FIELD CONTROLLER ID]#(lf)    , T2.[FUNCTIONAL CONTROLLER]#(lf)    , T2.[FUNCTIONAL_CONTROLLER_ID]#(lf)    , T1.[L1_NAME]#(lf)    , T1.[L1_LDAP]#(lf)    , T1.[L1_TITLE]#(lf)    , T1.[L1_DEPARTMENT]#(lf)    , T1.[L1_COST_CTR]#(lf)    , T1.[L2_NAME]#(lf)    , T1.[L2_LDAP]#(lf)    , T1.[L2_TITLE]#(lf)    , T1.[L2_DEPARTMENT]#(lf)    , T1.[L2_COST_CTR]#(lf)    , T1.[L3_NAME]#(lf)    , T1.[L3_LDAP]#(lf)    , T1.[L3_TITLE]#(lf)    , T1.[L3_DEPARTMENT]#(lf)    , T1.[L3_COST_CTR]#(lf)    , T1.[L4_NAME]#(lf)    , T1.[L4_LDAP]#(lf)    , T1.[L4_TITLE]#(lf)    , T1.[L4_DEPARTMENT]#(lf)    , T1.[L4_COST_CTR]#(lf)    , T1.[L5_NAME]#(lf)    , T1.[L5_LDAP]#(lf)    , T1.[L5_TITLE]#(lf)    , T1.[L5_DEPARTMENT]#(lf)    , T1.[L5_COST_CTR]#(lf)    , T1.[L6_NAME]#(lf)    , T1.[L6_LDAP]#(lf)    , T1.[L6_TITLE]#(lf)    , T1.[L6_DEPARTMENT]#(lf)    , T1.[L6_COST_CTR]#(lf)    , T2.[DATA_FLAG]#(lf)    , T2.[WORKER_STATUS]#(lf)    , T2.[WORKER_TYPE]#(lf)    , T2.[COMPANY CODE]#(lf)    , T1.[EMPLOYEE_STATUS]#(lf)    , T3.[Cost Center Description]#(lf)    , T3.[Company Code]#(lf)    , T3.[Person Responsible]#(lf)    , T3.[Hierarchy Area]#(lf)    , T3.[Currency]#(lf)    , T3.[Market Area]#(lf)    , T3.[Region]#(lf)    , T3.[Region Desc]#(lf)    , T3.[Manager Number]#(lf)    , T3.[Manager LDAP] as [CC Manager LDAP]#(lf)    , T3.[Manager First Name]#(lf)    , T3.[Reporting Area]#(lf)    , T3.[Reporting Area Desc]#(lf)    , T3.[Sub Activity]#(lf)    , T3.[Sub Activity Desc]#(lf)    , T3.[Activity]#(lf)    , T3.[Activity Desc]#(lf)    , T3.[Functional Area]#(lf)    , T3.[Functional Area Desc]#(lf)    , T3.[Field Control Email]#(lf)    , T3.[Field Conctrol Name]#(lf)    , T3.[Function Control Email]#(lf)    , T3.[Function Control Name]#(lf)    , T3.[FPA Org 1]#(lf)    , T3.[FPA Org 1 Desc]#(lf)    , T3.[FPA Org 2]#(lf)    , T3.[FPA Org 2 Desc]#(lf)    , T3.[Fax Number]#(lf)    , T3.[Telex Number]#(lf)    , T3.[Major Product Group Hierarchy]#(lf)    , T3.[Major Product Group Hierarchy Desc]#(lf)    , T3.[Internal Segment]#(lf)    , T3.[Internal Segment Desc]#(lf)    , T3.[Exec Org 1]#(lf)    , T3.[Exec Org 1 Desc]#(lf)    , T3.[Exec Org 2]#(lf)    , T3.[Exec Org 2 Desc]#(lf)    , T3.[Business Area]#(lf)    , T3.[Business Area Desc]#(lf)    , T3.[Department]#(lf)    , T3.[External Repporting BU]#(lf)    , T3.[External Repporting BU Desc]#(lf)    , T3.[Enterprise BU]#(lf)    , T3.[Enterprise BU Desc]#(lf)    , T3.[Country ID]#(lf)    , T3.[Country Name]#(lf)    , T3.[Mangement Level 1 Name]#(lf)    , T3.[Mangement Level 2 Name]#(lf)    , T3.[Profit Center Text]#(lf)    , T3.[Profit Center]#(lf)    , T3.[PMBU]#(lf)    , T3.[PMBU Desc]#(lf)    , T3.[Geo]#(lf)    , T3.[Geo Desc]#(lf)    , T3.[Cost Center Trimmed]#(lf)    , T3.[Market Area Desc]#(lf)    , T3.[Cost Center Category]#(lf)    , T3.[Cost Center Category Text]#(lf)    , T3.[Cost Center Managers Hierarchy]#(lf)    , T3.[STDHIER Area]#(lf)    , T3.[STDHIER Area Name]#(lf)    , T3.[Cost Center Hier Level 1]#(lf)    , T3.[Cost Center Hier Level 2]#(lf)    , T3.[Cost Center Hier Level 3]#(lf)    , T3.[Cost Center Hier Level 4]#(lf)    , T3.[Cost Center Hier Level 5]#(lf)    , T3.[Cost Center Hier Level 6]#(lf)    , T3.[Cost Center Hier Level 7]#(lf)    , T3.[Cost Center Hier Level 1 Name]#(lf)    , T3.[Cost Center Hier Level 2 Name]#(lf)    , T3.[Cost Center Hier Level 3 Name]#(lf)    , T3.[Cost Center Hier Level 4 Name]#(lf)    , T3.[Cost Center Hier Level 5 Name]#(lf)    , T3.[Cost Center Hier Level 6 Name]#(lf)    , T3.[Cost Center Hier Level 7 Name]#(lf)    , T3.[OPEX/COGS]#(lf)from [<YOUR_HR_DATABASE>].[dbo].[VW_GLBL_EMPL_HIERARCHY] as T1#(lf)INNER JOIN [<YOUR_HR_DATABASE>].[dbo].[VW_GLBL_EMPL_DEMOG_DATA_ALL_WORKER_TYPE] as T2 on T1.[LDAP] = T2.[ADOBE SYSTEM ID] /* USED AS LDAP */#(lf)RIGHT JOIN [<YOUR_BIZOPS_DATABASE>].[dbo].[vw_COSTCENTER_HIER] as T3 on T2.[COST CTR] = CAST(T3.[Cost Center] AS int)#(lf)where T2.[DATA_FLAG] = 'C' and T1.EMPLOYEE_STATUS <> 'withdrawn' and T2.BUSINESS_TITLE != 'Terminated Worker' and T2.[WORKER_STATUS] != 'Terminated' ", MultiSubnetFailover=true]),
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"BUSINESS UNIT", "BU"}, {"Cost Center Hier Level 1 Name", "Cost Center Hier Level 1 Name"}, {"CC MANAGER", "CC Manager"}, {"Function Control Email", "Function Control LDAP"}, {"Field Control Email", "Field Control LDAP"}, {"NAME", "Name"}, {"EMAIL", "Email"}, {"WORK_COUNTRY", "Work Country"}, {"WORK CITY", "Work City"}, {"BUSINESS_TITLE", "Business Title"}, {"ORG UNIT", "Org Unit"}, {"ORG UNIT NAME", "Org Unit Name"}, {"JOB_FAMILY_GROUP", "Job Family Group"}, {"MANAGER", "Manager"}, {"MANAGER'S HIERARCHY", "Manager's Hierarchy"}, {"VP EMAIL", "VP Email"}}),
+				    #"Split Column by Delimiter" = Table.SplitColumn(#"Renamed Columns", "CC Manager", Splitter.SplitTextByDelimiter(",", QuoteStyle.None), {"CC Manager.1", "CC Manager.2"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"CC Manager.1", type text}, {"CC Manager.2", type text}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type",{{"Company Code", "Company Code.1"}}),
+				    #"Merged Columns" = Table.CombineColumns(#"Renamed Columns1",{"CC Manager.2", "CC Manager.1"},Combiner.CombineTextByDelimiter(" ", QuoteStyle.None),"CC Manager"),
+				    #"Split Column by Delimiter1" = Table.SplitColumn(#"Merged Columns", "VP", Splitter.SplitTextByDelimiter(",", QuoteStyle.None), {"VP.1", "VP.2"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Split Column by Delimiter1",{{"VP.1", type text}, {"VP.2", type text}}),
+				    #"Merged Columns1" = Table.CombineColumns(#"Changed Type1",{"VP.2", "VP.1"},Combiner.CombineTextByDelimiter(" ", QuoteStyle.None),"VP"),
+				    #"Lowercased Text" = Table.TransformColumns(#"Merged Columns1",{{"Function Control LDAP", Text.Lower, type text}, {"Field Control LDAP", Text.Lower, type text}}),
+				    #"Added Custom1" = Table.AddColumn(#"Lowercased Text", "Custom", each [Field Control LDAP]&"@<your-domain>"),
+				    #"Added Custom" = Table.AddColumn(#"Added Custom1", "Custom.1", each [Function Control LDAP]&"@<your-domain>"),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Added Custom",{{"Custom", "Field Controller Email"}, {"Custom.1", "Functional Controller Email"}, {"CC_MANAGER_ID", "CC Manager ID"}, {"COMPANY CODE", "COMPANY_CODE"}, {"Company Code.1", "Company Code"}}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Renamed Columns2",{{"Cost Center", type text}}),
+				    #"Added Custom2" = Table.AddColumn(#"Changed Type2", "CC Manager Email", each [CC Manager LDAP] & "@<your-domain>"),
+				    #"Replaced Value" = Table.ReplaceValue(#"Added Custom2","",null,Replacer.ReplaceValue,{"SVP EMAIL"}),
+				    #"Added Custom3" = Table.AddColumn(#"Replaced Value", "SVP Email (USE THIS)", each if [SVP EMAIL] = null then [VP Email] else [SVP EMAIL]),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Added Custom3",{{"SVP Email (USE THIS)", type text}}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Changed Type3","GMO","Corporate Marketing",Replacer.ReplaceText,{"BU"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","Digital Media","DMe",Replacer.ReplaceText,{"BU"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","Enterprise","Dx",Replacer.ReplaceText,{"BU"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3","Finance","FTSO",Replacer.ReplaceText,{"BU"}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Replaced Value4","GTM","WWFO",Replacer.ReplaceText,{"BU"}),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Replaced Value5","Legal","Legal, Security and Policy",Replacer.ReplaceText,{"BU"}),
+				    #"Merged Queries" = Table.NestedJoin(#"Replaced Value6", {"LDAP"}, #"VP & Above", {"VP & ABOVE"}, "VP & Above", JoinKind.LeftOuter),
+				    #"Expanded VP & Above" = Table.ExpandTableColumn(#"Merged Queries", "VP & Above", {"VP & ABOVE"}, {"VP & ABOVE.1"}),
+				    #"Merged Queries1" = Table.NestedJoin(#"Expanded VP & Above", {"SVP Email (USE THIS)"}, #"SVP & VP", {"EMAIL"}, "SVP & VP", JoinKind.LeftOuter),
+				    #"Expanded SVP & VP" = Table.ExpandTableColumn(#"Merged Queries1", "SVP & VP", {"LDAP", "NAME"}, {"SVP LDAP", "SVP NAME"}),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Expanded SVP & VP", "Manager's Hierarchy", "Manager's Hierarchy - Copy"),
+				    #"Manager's LDAP" = Table.SplitColumn(#"Duplicated Column", "Manager's Hierarchy - Copy", Splitter.SplitTextByEachDelimiter({"|"}, QuoteStyle.None, false), {"Manager's Hierarchy - Copy.1", "Manager's Hierarchy - Copy.2"}),
+				    #"Changed Type4" = Table.TransformColumnTypes(#"Manager's LDAP",{{"Manager's Hierarchy - Copy.1", type text}, {"Manager's Hierarchy - Copy.2", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type4",{"Manager's Hierarchy - Copy.2"}),
+				    #"Added Custom4" = Table.AddColumn(#"Removed Columns", "Custom", each "@<your-domain>"),
+				    #"Manager's Email" = Table.CombineColumns(#"Added Custom4",{"Manager's Hierarchy - Copy.1", "Custom"},Combiner.CombineTextByDelimiter("", QuoteStyle.None),"Manager's Email")
+				in
+				    #"Manager's Email"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

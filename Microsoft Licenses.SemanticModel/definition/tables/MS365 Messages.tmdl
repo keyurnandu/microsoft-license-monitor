@@ -1,0 +1,150 @@
+table 'MS365 Messages'
+	lineageTag: cffde981-606c-42e0-92ff-054e6278451f
+
+	column id
+		dataType: string
+		lineageTag: b9dc4026-630c-4be7-881c-32f30ebb3937
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column startDateTime
+		dataType: dateTime
+		formatString: mm/dd/yy
+		lineageTag: 4f5018a5-3771-4b9a-89bd-455acbe848cb
+		summarizeBy: none
+		sourceColumn: startDateTime
+
+		variation Variation
+			isDefault
+			relationship: b8f7dd63-2cdd-41a7-b93c-bb6084df510e
+			defaultHierarchy: LocalDateTable_d54cd4ea-499e-400c-9117-8043b679d3ab.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column endDateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e87544b4-7d22-48d6-b56a-8e03127fc06a
+		summarizeBy: none
+		sourceColumn: endDateTime
+
+		variation Variation
+			isDefault
+			relationship: 6bfe90d6-cefb-4cae-9c0a-dbdabb0116ed
+			defaultHierarchy: LocalDateTable_b7c5112a-e450-4b9a-8b92-44c15d12d53e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: 3cc6ec74-c564-4b76-8a87-e8611765317e
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 00b19ac9-3ff1-4e8f-9a53-39c54c5514c9
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column isMajorChange
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: defa920a-7955-4111-8dca-1efe43bce19c
+		summarizeBy: none
+		sourceColumn: isMajorChange
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastModifiedDateTime
+		dataType: dateTime
+		formatString: mm/dd/yy
+		lineageTag: 3b54ec45-f27a-4cdd-8851-c7b75d1d7bb5
+		summarizeBy: none
+		sourceColumn: lastModifiedDateTime
+
+		variation Variation
+			isDefault
+			relationship: 1474db22-c3cc-4f95-a2bf-ccb2908b4714
+			defaultHierarchy: LocalDateTable_f9af0e82-f20f-4755-83f9-39fbb9a3b5b1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column services
+		dataType: string
+		lineageTag: 8c3794d0-1049-40ca-aab1-771f31027ac0
+		summarizeBy: none
+		sourceColumn: services
+
+		annotation SummarizationSetBy = Automatic
+
+	column severity
+		dataType: string
+		lineageTag: 4852a4a7-2dd2-4a67-82c5-dda6b3d83e16
+		summarizeBy: none
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column tags
+		dataType: string
+		lineageTag: ef5e0fad-4d05-44eb-93b6-7e53f3707b32
+		summarizeBy: none
+		sourceColumn: tags
+
+		annotation SummarizationSetBy = Automatic
+
+	column actionRequiredByDateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: faabcf94-138f-443c-81d6-823ee774bd17
+		summarizeBy: none
+		sourceColumn: actionRequiredByDateTime
+
+		variation Variation
+			isDefault
+			relationship: e3e921f6-8564-4b1a-81b4-1009bd88ddcd
+			defaultHierarchy: LocalDateTable_972d66f3-e8ca-4db7-bd44-9fd7c8157b3f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column db_loading_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 89910fa8-2f58-4034-aa2f-0f0ca12642d8
+		summarizeBy: none
+		sourceColumn: db_loading_date
+
+		variation Variation
+			isDefault
+			relationship: f03d87d5-1b4c-424c-b62c-0a155a610a88
+			defaultHierarchy: LocalDateTable_03887dcc-4cbf-4020-be2c-44b77ad5ebab.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'MS365 Messages' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("<YOUR_SQL_SERVER>,<PORT>", [MultiSubnetFailover=true]),
+				    <YOUR_DATABASE> = Source{[Name="<YOUR_DATABASE>"]}[Data],
+				    dbo_M365_message_center = <YOUR_DATABASE>{[Schema="dbo",Item="M365_message_center"]}[Data]
+				in
+				    dbo_M365_message_center
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

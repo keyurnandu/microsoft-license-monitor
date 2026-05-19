@@ -1,0 +1,119 @@
+table 'M365 SKU Mapping'
+	lineageTag: 95dc58b3-0756-46b6-a33f-6bc072d290d5
+
+	column SkuId
+		dataType: string
+		lineageTag: 91889338-de45-40b5-9c83-967e1e29338e
+		summarizeBy: none
+		sourceColumn: SkuId
+
+		annotation SummarizationSetBy = Automatic
+
+	column SkuPartNumber
+		dataType: string
+		lineageTag: adc46f61-dae6-4759-bb16-def65637ffac
+		summarizeBy: none
+		sourceColumn: SkuPartNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: c4876218-4abf-4c2b-92d9-24b16da76a3b
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ServicePlanID
+		dataType: string
+		lineageTag: c55db5c8-cf36-4197-a9d1-b7088bdb9f08
+		summarizeBy: none
+		sourceColumn: ServicePlanID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ServicePlanName
+		dataType: string
+		lineageTag: d48d543d-3499-42c1-944b-a44cf95a8d17
+		summarizeBy: none
+		sourceColumn: ServicePlanName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ServiceName
+		dataType: string
+		lineageTag: 0792ed09-8c8c-41be-b05a-55b4b11ce1d6
+		summarizeBy: none
+		sourceColumn: ServiceName
+
+		annotation SummarizationSetBy = Automatic
+
+	column db_loading_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8b6d6eab-456b-4658-8254-2a69590ce5ca
+		summarizeBy: none
+		sourceColumn: db_loading_date
+
+		variation Variation
+			isDefault
+			relationship: 3492be52-b0aa-4514-82fd-85485e87ff5a
+			defaultHierarchy: LocalDateTable_b9b9223d-6fe9-40a9-942d-4ad44ecd6570.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'application prep'
+		dataType: string
+		lineageTag: 8b7f6f77-a072-4e06-9b21-05c187df6b1b
+		summarizeBy: none
+		sourceColumn: application prep
+
+		annotation SummarizationSetBy = Automatic
+
+	column Application
+		dataType: string
+		lineageTag: 94170f38-7ddf-4e02-995c-6227ec46cc87
+		summarizeBy: none
+		sourceColumn: Application
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'M365 SKU Mapping' = m
+		mode: import
+		source = ```
+				let
+				    Source = Sql.Databases("<YOUR_SQL_SERVER>,<PORT>", [MultiSubnetFailover=true]),
+				    <YOUR_DATABASE> = Source{[Name="<YOUR_DATABASE>"]}[Data],
+				    dbo_M365_sku_service_plan_mapping = <YOUR_DATABASE>{[Schema="dbo",Item="M365_sku_service_plan_mapping"]}[Data],
+				    #"Added Custom3" = Table.AddColumn(#"dbo_M365_sku_service_plan_mapping", "application prep", each if [#"ProductName"] <> null then 
+				let
+				        raw = Text.Lower([#"ProductName"]) 
+				in
+				
+				//if Text.Contains(raw, "retired") then "Unmapped" else
+				if Text.Contains(raw, "d365") or Text.Contains(raw, "dynamics") or Text.Contains(raw, "dynamics_365") then "Dynamics 365" else
+				if Text.Contains(raw, "m365") or Text.Contains(raw, "microsoft 365") or Text.Contains(raw, "microsoft_365") then "Microsoft 365" else
+				        "Unmapped"
+				else "Unmapped"),
+				#"Added Custom4" = Table.AddColumn(#"Added Custom3", "Application", each if [application prep] = "Unmapped" then 
+				let
+				        raw = Text.Lower([#"ServiceName"]) 
+				in
+				
+				//if Text.Contains(raw, "retired") then "Unmapped" else
+				if Text.Contains(raw, "d365") or Text.Contains(raw, "dynamics") or Text.Contains(raw, "dynamics 365") or Text.Contains(raw, "microsoft dynamics") then "Dynamics 365" else
+				if Text.Contains(raw, "m365") or Text.Contains(raw, "microsoft 365") or Text.Contains(raw, "microsoft 365")then "Microsoft 365" else
+				        "Unmapped"
+				else [application prep]),
+				    #"Filtered Rows" = Table.SelectRows(#"Added Custom4", each ([SkuPartNumber] <> ""))
+				in
+				    #"Filtered Rows"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

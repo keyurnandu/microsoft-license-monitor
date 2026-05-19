@@ -1,0 +1,152 @@
+table 'M365 Pricing'
+	lineageTag: c1ccbaef-9daf-4a09-820e-b716390a6cbe
+
+	column SkuId
+		dataType: string
+		lineageTag: 00b26f8c-8b7e-46a4-ac7e-a4eed673739a
+		summarizeBy: none
+		sourceColumn: SkuId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cost
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 0710a185-d650-4033-92e1-10a26694cbf2
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column db_loading_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e3b00574-e88c-40a4-b99c-9a7bf68b9593
+		summarizeBy: none
+		sourceColumn: db_loading_date
+
+		variation Variation
+			isDefault
+			relationship: 09f1fb51-ee63-450a-a36b-44e58863d90e
+			defaultHierarchy: LocalDateTable_45314049-a53d-402e-b924-0847828c51ae.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ValidityStartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 55c52a60-eaec-4a78-9898-23d0fb74130a
+		summarizeBy: none
+		sourceColumn: ValidityStartDate
+
+		variation Variation
+			isDefault
+			relationship: 634ae36e-aedd-495c-8ac5-c22a213a2b54
+			defaultHierarchy: LocalDateTable_16b5763d-c0ba-4b46-9c18-4454b017f86d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ValidityEndDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 87c9038c-cfc6-42e5-8788-46bd3dd9dea6
+		summarizeBy: none
+		sourceColumn: ValidityEndDate
+
+		variation Variation
+			isDefault
+			relationship: 5b4ad894-0301-4026-bb5f-251e6959f96d
+			defaultHierarchy: LocalDateTable_ae03ae8a-a3d7-4184-8489-bce23ec4c242.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ProductFamily
+		dataType: string
+		lineageTag: 027cd7bf-d1ea-467f-87c3-df97ceecd353
+		summarizeBy: none
+		sourceColumn: ProductFamily
+
+		annotation SummarizationSetBy = Automatic
+
+	column CCManager
+		dataType: string
+		lineageTag: 51ef457e-da06-450c-9375-4e129acb180c
+		summarizeBy: none
+		sourceColumn: CCManager
+
+		annotation SummarizationSetBy = Automatic
+
+	column FunctionalController
+		dataType: string
+		lineageTag: 4053ff96-eaa5-4097-9993-941e78f39515
+		summarizeBy: none
+		sourceColumn: FunctionalController
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostCenter
+		dataType: string
+		lineageTag: 40395ca3-98f6-4d97-8e4f-1ab468ab5bbe
+		summarizeBy: none
+		sourceColumn: CostCenter
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductOwner
+		dataType: string
+		lineageTag: a7e0fd5a-b7ab-4323-b51b-37121572d5a5
+		summarizeBy: none
+		sourceColumn: ProductOwner
+
+		annotation SummarizationSetBy = Automatic
+
+	column PricingId
+		dataType: int64
+		formatString: 0
+		lineageTag: bb1e81c3-085a-44a0-b1b1-e417ff858620
+		summarizeBy: count
+		sourceColumn: PricingId
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Function Control Name'
+		dataType: string
+		lineageTag: 2096a04e-94a3-4dbf-9164-99f4951b6c5e
+		summarizeBy: none
+		sourceColumn: Function Control Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column EligibleForTrueUp
+		dataType: string
+		lineageTag: d6937f50-ce64-4e86-8078-c16010b4a5a8
+		summarizeBy: none
+		sourceColumn: EligibleForTrueUp
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'M365 Pricing' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("<YOUR_SQL_SERVER>,<PORT>", [MultiSubnetFailover=true]),
+				    <YOUR_DATABASE> = Source{[Name="<YOUR_DATABASE>"]}[Data],
+				    dbo_M365_sku_pricing_data = <YOUR_DATABASE>{[Schema="dbo",Item="M365_sku_pricing_data"]}[Data],
+				    #"Merged Queries" = Table.NestedJoin(dbo_M365_sku_pricing_data, {"CostCenter"}, GLB_EMPL_HIERARCHY1, {"Cost Center"}, "GLB_EMPL_HIERARCHY1", JoinKind.LeftOuter),
+				    #"Expanded GLB_EMPL_HIERARCHY1" = Table.ExpandTableColumn(#"Merged Queries", "GLB_EMPL_HIERARCHY1", {"Function Control Name"}, {"Function Control Name"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Expanded GLB_EMPL_HIERARCHY1", {"SkuId"})
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

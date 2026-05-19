@@ -1,0 +1,174 @@
+table 'MS365 Health Issues'
+	lineageTag: 4cc0b37c-b931-4ef8-b384-3123af54700e
+
+	column id
+		dataType: string
+		lineageTag: ea349e3b-9888-4bfd-928a-df8a48a8f7e4
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column startDateTime
+		dataType: dateTime
+		formatString: mm/dd/yy
+		lineageTag: 8685eea3-5101-456c-b699-6e6829a0c74d
+		summarizeBy: none
+		sourceColumn: startDateTime
+
+		variation Variation
+			isDefault
+			relationship: 0de342c6-cae7-4565-83c9-99197be8d920
+			defaultHierarchy: LocalDateTable_796fa238-2ef7-46a7-861c-97a25529b487.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column endDateTime
+		dataType: dateTime
+		formatString: mm/dd/yy
+		lineageTag: 2543651b-b66a-4686-aa01-07afefa0535e
+		summarizeBy: none
+		sourceColumn: endDateTime
+
+		variation Variation
+			isDefault
+			relationship: 5694419f-1acd-4489-a081-d70fce16f970
+			defaultHierarchy: LocalDateTable_634bf757-c1b6-443e-b36b-c3497448eb0d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column title
+		dataType: string
+		lineageTag: ae995dc8-0661-4128-b279-2a7bdaed8d48
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column classification
+		dataType: string
+		lineageTag: 0d20b926-5c7e-4e41-ab77-22d8c1d0c837
+		summarizeBy: none
+		sourceColumn: classification
+
+		annotation SummarizationSetBy = Automatic
+
+	column feature
+		dataType: string
+		lineageTag: 3e327421-8cdb-4403-841a-0693981886d1
+		summarizeBy: none
+		sourceColumn: feature
+
+		annotation SummarizationSetBy = Automatic
+
+	column featureGroup
+		dataType: string
+		lineageTag: fe030d59-8bb1-405a-bdad-9ea70a8278d0
+		summarizeBy: none
+		sourceColumn: featureGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column impactDescription
+		dataType: string
+		lineageTag: 059b85d8-4e0b-4fbd-b54b-5c0649dfd99b
+		summarizeBy: none
+		sourceColumn: impactDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastModifiedDateTime
+		dataType: dateTime
+		formatString: mm/dd/yy
+		lineageTag: 55f861e7-b953-4886-87dd-b1d63e126f73
+		summarizeBy: none
+		sourceColumn: lastModifiedDateTime
+
+		variation Variation
+			isDefault
+			relationship: b2332b31-fc64-44a6-a18d-c33c81ba9e87
+			defaultHierarchy: LocalDateTable_d4354221-b6d7-456a-a2df-1217a1e0ecd4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column origin
+		dataType: string
+		lineageTag: c7c9c10b-8c0a-4934-82e6-5b89dbe889c1
+		summarizeBy: none
+		sourceColumn: origin
+
+		annotation SummarizationSetBy = Automatic
+
+	column service
+		dataType: string
+		lineageTag: d04cd081-91c1-408a-8a16-17672e67ec1d
+		summarizeBy: none
+		sourceColumn: service
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: d8b29a18-75f3-4aa9-bef4-6fa2201e197e
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column isResolved
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7ca340b5-2144-453f-8d4d-c37539014e23
+		summarizeBy: none
+		sourceColumn: isResolved
+
+		annotation SummarizationSetBy = Automatic
+
+	column db_loading_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2df7c981-15eb-46b2-b3cf-fe3330056540
+		summarizeBy: none
+		sourceColumn: db_loading_date
+
+		variation Variation
+			isDefault
+			relationship: 037bffd3-1ef8-4f2a-9833-185e16789188
+			defaultHierarchy: LocalDateTable_bbf11a19-40a5-4b12-a7ed-2c4d5dcb7625.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Downtime = ```
+			
+			    NETWORKDAYS('MS365 Health Issues'[startDateTime], TODAY(), 2)
+			
+			
+			```
+		formatString: 0
+		lineageTag: 565c7bbd-ce38-4962-bbef-a15dbebdc350
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'MS365 Health Issues' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("<YOUR_SQL_SERVER>,<PORT>", [MultiSubnetFailover=true]),
+				    <YOUR_DATABASE> = Source{[Name="<YOUR_DATABASE>"]}[Data],
+				    dbo_M365_health_issues = <YOUR_DATABASE>{[Schema="dbo",Item="M365_health_issues"]}[Data]
+				in
+				    dbo_M365_health_issues
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

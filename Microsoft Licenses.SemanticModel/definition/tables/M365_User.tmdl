@@ -1,0 +1,44 @@
+table M365_User
+	lineageTag: 0a3af120-3149-465e-b89b-382082bd7499
+
+	column UserId
+		dataType: string
+		lineageTag: fd1498cd-18ac-4248-96c4-89d69979b529
+		summarizeBy: none
+		sourceColumn: UserId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: a95c0963-44a4-4365-84fc-7794f5c72328
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstName
+		dataType: string
+		lineageTag: 8036770d-3694-45b6-a360-4f6acc6a76a9
+		summarizeBy: none
+		sourceColumn: FirstName
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastName
+		dataType: string
+		lineageTag: 9f3c5872-b2fc-4390-9226-0141457a044f
+		summarizeBy: none
+		sourceColumn: LastName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition M365_User = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("<YOUR_SQL_SERVER>,<PORT>", "<YOUR_DATABASE>"),
+				    dbo_M365_User = Source{[Schema="dbo",Item="M365_User"]}[Data]
+				in
+				    dbo_M365_User
+
